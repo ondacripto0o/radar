@@ -1,0 +1,1515 @@
+{
+ "schema": 1,
+ "updatedAt": "2026-11-26T19:03:01.471Z",
+ "coins": [
+  "BTC",
+  "LINK",
+  "SAND",
+  "RON",
+  "CAKE",
+  "AXS",
+  "THETA",
+  "BRETT",
+  "REDO",
+  "BERT",
+  "GRAM",
+  "ETH",
+  "SOL"
+ ],
+ "feeds": [
+  "CoinDesk: 25 noticias, 12 nuevas de tu cartera",
+  "Cointelegraph: 30 noticias, 9 nuevas de tu cartera",
+  "Decrypt: 36 noticias, 12 nuevas de tu cartera",
+  "The Block: 20 noticias, 10 nuevas de tu cartera",
+  "Bitcoin Magazine: 10 noticias, 10 nuevas de tu cartera",
+  "BeInCrypto: 12 noticias, 3 nuevas de tu cartera",
+  "CryptoPotato: 36 noticias, 18 nuevas de tu cartera",
+  "NewsBTC: 10 noticias, 3 nuevas de tu cartera",
+  "U.Today: 91 noticias, 33 nuevas de tu cartera"
+ ],
+ "items": [
+  {
+   "id": "48e81f6caab228d3",
+   "title": "Bitcoin Holds Above $60K as Death Cross Clouds Thanksgiving Recovery",
+   "link": "https://decrypt.co/384079/bitcoin-holds-above-60k-as-death-cross-clouds-thanksgiving-recovery",
+   "source": "Decrypt",
+   "date": "2026-11-26T18:15:29.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "7c4c0f4cf79f40d3",
+   "title": "A tiny payment can expose the IP address behind a bitcoin wallet, developer finds",
+   "link": "https://www.coindesk.com/tech/2026/11/26/a-tiny-payment-can-expose-the-ip-address-behind-a-bitcoin-wallet-developer-finds",
+   "source": "CoinDesk",
+   "date": "2026-11-26T17:30:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "b87b890173af746e",
+   "title": "Switzerland’s First Spot Bitcoin ETF Debuts on SIX Swiss Exchange With 0.19% Fee",
+   "link": "https://cryptopotato.com/switzerlands-first-spot-bitcoin-etf-debuts-on-six-swiss-exchange-with-0-19-fee/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T17:25:11.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "c0d0c221efe1a65d",
+   "title": "Bitcoin’s dormant supply rises, a behavior seen during previous bear-market bottoming phases",
+   "link": "https://www.coindesk.com/markets/2026/11/26/bitcoin-s-dormant-supply-rises-a-behavior-seen-during-previous-bear-market-bottoming-phases",
+   "source": "CoinDesk",
+   "date": "2026-11-26T16:50:23.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a30b05d11c9aa7ce",
+   "title": "The Agentic Economy Is WAY Bigger Than You Think | Xen Baynham-Herd",
+   "link": "https://bitcoinmagazine.com/videos/the-agentic-economy-is-way-bigger-than-you-think-xen-baynham-herd",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-26T16:30:12.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "06bfec4695952315",
+   "title": "Bitcoin Price Analysis: Can BTC Hold $60K as Apparent Demand Plunges to Record Lows?",
+   "link": "https://cryptopotato.com/bitcoin-price-analysis-can-btc-hold-60k-as-apparent-demand-plunges-to-record-lows/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T16:28:53.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bc03be175dca72c8",
+   "title": "JPMorgan says bitcoin ‘capitulation’ signaled by Strategy’s record-low NAV multiple",
+   "link": "https://www.theblock.co/news/markets/2026-11-26-jpmorgan-bitcoin-capitulation-strategy-low-nav-multiple-447007",
+   "source": "The Block",
+   "date": "2026-11-26T16:18:24.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bdf1460648e821d5",
+   "title": "Bitcoin Has Become Boring, Finally",
+   "link": "https://bitcoinmagazine.com/culture/bitcoin-has-become-boring-finally",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-26T15:51:27.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "7be0bc7123907ce9",
+   "title": "Solana (SOL) Has Its Worst Year Ever: Can It Get Worse?",
+   "link": "https://u.today/solana-sol-has-its-worst-year-ever-can-it-get-worse",
+   "source": "U.Today",
+   "date": "2026-11-26T15:20:53.000Z",
+   "coins": [
+    "SOL"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5a0990dc591d5e8b",
+   "title": "Solana Reclaims $70 After a Major Deal With Japan’s $2.3 Trillion Banking Giants",
+   "link": "https://beincrypto.com/solana-reclaims-70-sbi-smbc-japan/",
+   "source": "BeInCrypto",
+   "date": "2026-11-26T13:57:42.000Z",
+   "coins": [
+    "SOL"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "b3a85d476ec7c2f9",
+   "title": "Best Time to Buy Bitcoin (BTC) Could Arrive in Just 2 Days: Here’s Why",
+   "link": "https://cryptopotato.com/best-time-to-buy-bitcoin-btc-could-arrive-in-just-2-days-heres-why/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T13:45:28.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "043a2bf5f6f78168",
+   "title": "Here’s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-26T13:45:04.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "aed91a794b32343c",
+   "title": "Is the Bitcoin Bottom In? Galaxy's 13-Signal Checklist Has an Answer",
+   "link": "https://beincrypto.com/bitcoin-bottom-signals-june-low-galaxy/",
+   "source": "BeInCrypto",
+   "date": "2026-11-26T13:09:10.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "08cf4c604dedaf14",
+   "title": "Galaxy Research Withdraws Call That Bitcoin's Bear Market Is Over",
+   "link": "https://decrypt.co/384030/galaxy-research-withdraws-call-that-bitcoins-bear-market-is-over",
+   "source": "Decrypt",
+   "date": "2026-11-26T12:26:08.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "b85d1add0a843679",
+   "title": "Bitcoin ETFs are bleeding cash and the Fed is unlikely to help",
+   "link": "https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help",
+   "source": "CoinDesk",
+   "date": "2026-11-26T12:14:46.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "87e97a6f16d4878f",
+   "title": "Crypto Market Faces 3 Critical Risks Heading Into December 2026",
+   "link": "https://beincrypto.com/crypto-market-outlook-december-2026-three-risks/",
+   "source": "BeInCrypto",
+   "date": "2026-11-26T11:26:32.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5c81267ca2a2d6ec",
+   "title": "Bitcoin price eyes $61K as Talos warns of thin Thanksgiving liquidity",
+   "link": "https://cointelegraph.com/markets/bitcoin-price-talos-warns-thin-thanksgiving-liquidity?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-26T11:22:59.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "680bb2da2af7b95e",
+   "title": "Bitcoin little changed, DeFi tokens lead the bounce as U.S. marks Thanksgiving",
+   "link": "https://www.coindesk.com/markets/2026/11/26/bitcoin-little-changed-defi-tokens-lead-the-bounce-as-u-s-marks-thanksgiving",
+   "source": "CoinDesk",
+   "date": "2026-11-26T11:17:22.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a6e4d7bf914cdd02",
+   "title": "Viral Altcoin Explodes by 40%, Bitcoin (BTC) Reclaims $60K: Market Watch",
+   "link": "https://cryptopotato.com/viral-altcoin-explodes-by-40-bitcoin-btc-reclaims-60k-market-watch/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T11:05:32.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "927974a98b97717b",
+   "title": "New Bitcoin Core Update: Breaking Down the Details",
+   "link": "https://u.today/new-bitcoin-core-update-breaking-down-the-details",
+   "source": "U.Today",
+   "date": "2026-11-26T10:20:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5c9d9cc9020e2ad2",
+   "title": "Bitcoin ETF November outflows top $5B, Morgan Stanley bucks trend",
+   "link": "https://cointelegraph.com/markets/morgan-stanley-bitcoin-etf-trend-outflows-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-26T09:42:34.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "80fb813dd3ca7024",
+   "title": "Bitcoin Mining Difficulty Faces a 9% Jump at the Worst Possible Time for Miners",
+   "link": "https://www.newsbtc.com/bitcoin-mining/bitcoin-mining-difficulty-9-percent-jump/",
+   "source": "NewsBTC",
+   "date": "2026-11-26T09:41:55.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ec2349c01c10f61d",
+   "title": "Switzerland’s first spot Bitcoin ETF ticks up 0.6% in opening hour",
+   "link": "https://cointelegraph.com/markets/bit-debuts-switzerlands-first-spot-bitcoin-etf?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-26T09:18:15.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a72d57d42f381a23",
+   "title": "Spot bitcoin ETFs on track for worst month on record as bear market drags on",
+   "link": "https://www.theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814",
+   "source": "The Block",
+   "date": "2026-11-26T08:50:46.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "0a8eb8ed595bf6b3",
+   "title": "Bitcoin Bears May Be Walking Into a Trap as $16B Short Squeeze Builds",
+   "link": "https://cryptopotato.com/bitcoin-bears-may-be-walking-into-a-trap-as-16b-short-squeeze-builds/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T08:49:06.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "2b4effc65c1590a7",
+   "title": "Washington’s Crypto Policy Showdown: 3 Battles to Watch, Including the Bitcoin Reserve Bill",
+   "link": "https://cryptopotato.com/washingtons-crypto-policy-showdown-3-battles-to-watch-including-the-bitcoin-reserve-bill/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T08:05:56.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5328a11a86ccdf30",
+   "title": "How AI Might Break Crypto: Explaining P vs NP Problem",
+   "link": "https://u.today/how-ai-might-break-crypto-explaining-p-vs-np-problem",
+   "source": "U.Today",
+   "date": "2026-11-26T08:05:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "fb5d034316c10b81",
+   "title": "$7 billion of bitcoin options expire Friday, and the biggest bets look starkly different from October",
+   "link": "https://www.coindesk.com/markets/2026/11/26/usd7-billion-of-bitcoin-options-expire-friday-and-the-biggest-bets-look-starkly-different-from-october",
+   "source": "CoinDesk",
+   "date": "2026-11-26T08:01:33.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "1461078f82956565",
+   "title": "Bitcoin’s Recovery Faces a New Warning After $2 Billion in ETF Outflows",
+   "link": "https://www.newsbtc.com/bitcoin-news/bitcoin-recovery-etf-outflows-warning/",
+   "source": "NewsBTC",
+   "date": "2026-11-26T06:49:22.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "3ab2b53ccda89680",
+   "title": "Europe’s only spot bitcoin ETF starts trading in Switzerland, BIT says",
+   "link": "https://www.theblock.co/news/markets/2026-11-26-swiss-bitcoin-etf-bbit-begins-trading-europes-only-446724",
+   "source": "The Block",
+   "date": "2026-11-26T06:30:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5d13da8e270c93bf",
+   "title": "Over 1,000 Bitcoin miners were tricked into working for a thief by a fake internet route",
+   "link": "https://www.coindesk.com/markets/2026/11/26/hackers-hijacked-1-000-plus-bitcoin-mines-in-one-second-by-faking-internet-routes",
+   "source": "CoinDesk",
+   "date": "2026-11-26T06:19:09.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bab08614e0cc99bb",
+   "title": "Fidelity files for Chainlink ETF, Musk’s X wins ruling in alleged bitcoin content-farm case, and more",
+   "link": "https://www.theblock.co/newsletters/the-daily/2026-11-26-fidelity-chainlink-etf-musk-x-ruling-alleged-bitcoin-content-farm-case-more-crypto-news-446755",
+   "source": "The Block",
+   "date": "2026-11-26T05:45:00.000Z",
+   "coins": [
+    "BTC",
+    "LINK"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "7f7b9c3a8a05212b",
+   "title": "Galaxy walks back bitcoin’s June-bottom call, warns of deeper losses below $58,525",
+   "link": "https://www.theblock.co/news/markets/2026-11-26-galaxy-walks-back-bitcoin-bottom-call-446786",
+   "source": "The Block",
+   "date": "2026-11-26T05:16:11.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "cc2e2966d395f636",
+   "title": "Moscow Exchange Set to Launch Bitcoin, Ethereum, and USDT Trading",
+   "link": "https://cryptopotato.com/moscow-exchange-set-to-launch-bitcoin-ethereum-and-usdt-trading/",
+   "source": "CryptoPotato",
+   "date": "2026-11-26T05:08:37.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "90c96db823e24f01",
+   "title": "Bill to lock up U.S. government bitcoin for 20 years advances to full House",
+   "link": "https://www.coindesk.com/policy/2026/11/26/strategic-bitcoin-reserve-bill-to-lock-up-u-s-government-held-bitcoin-for-20-years-goes-to-full-house",
+   "source": "CoinDesk",
+   "date": "2026-11-26T04:46:01.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5a68f06c6717fa83",
+   "title": "Fidelity Files for Chainlink ETF. What Does It Mean for LINK?",
+   "link": "https://www.newsbtc.com/altcoin-news/fidelity-chainlink-etf-filing-investor-demand/",
+   "source": "NewsBTC",
+   "date": "2026-11-26T03:58:10.000Z",
+   "coins": [
+    "LINK"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "52dc201b7e90f59f",
+   "title": "House Committee advances Strategic Bitcoin Reserve bill with narrow path to passage",
+   "link": "https://www.theblock.co/news/regulation/2026-11-25-house-committee-advances-strategic-bitcoin-reserve-bill-446778",
+   "source": "The Block",
+   "date": "2026-11-26T03:03:01.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "cd6623eca6082e6f",
+   "title": "Bitcoin is Vanishing into “Deep Storage” Faster than Miners Make It",
+   "link": "https://bitcoinmagazine.com/videos/bitcoin-is-vanishing-into-deep-storage-faster-than-miners-make-it",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T23:30:12.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "c3c61df7a29f217d",
+   "title": "Stanford Professor Reveals “Praxis” Bitcoin Cryptography Breakthrough",
+   "link": "https://bitcoinmagazine.com/videos/stanford-professor-reveals-praxis-bitcoin-cryptography-breakthrough",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T22:15:26.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "8f8ce4d1b1e2fb8b",
+   "title": "Matt Hougan: $1.6 MILLION Bitcoin Price Target “Conservative”",
+   "link": "https://bitcoinmagazine.com/videos/matt-hougan-1-6-million-bitcoin-price-target-conservative",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T21:22:24.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a1f72cd3f0d052cd",
+   "title": "Braiins warns of Bitcoin mining attacks affecting over 1,000 sites",
+   "link": "https://cointelegraph.com/news/braiins-warns-bitcoin-mining-attacks-affecting-1000-sites?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-25T21:22:19.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "hack"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "59c059c4823e84ef",
+   "title": "Why ECB collateral eligibility could boost demand for tokenized bonds",
+   "link": "https://cointelegraph.com/news/why-ecb-collateral-eligibility-could-boost-demand-tokenized-bonds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-25T21:11:39.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "73ecb62e87ae2a54",
+   "title": "Another Bitcoin Mining Firm Flags 'Hashrate Hijacking' Attacks That Reroute Rewards",
+   "link": "https://decrypt.co/383999/another-bitcoin-mining-firm-hashrate-hijacking-attacks",
+   "source": "Decrypt",
+   "date": "2026-11-25T20:36:03.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "hack"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "c4228aa40bf14253",
+   "title": "Bitcoin ‘As Important as It’s Ever Been’ if Inflation Rises, Coinbase CEO Says",
+   "link": "https://u.today/bitcoin-as-important-as-its-ever-been-if-inflation-rises-coinbase-ceo-says",
+   "source": "U.Today",
+   "date": "2026-11-25T20:31:47.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5a5b6a070cf8e413",
+   "title": "Strategic Bitcoin Reserve Bill Clears House Committee, Heads to Floor",
+   "link": "https://bitcoinmagazine.com/news/strategic-bitcoin-reserve-bill-house-floor",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T19:50:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "934175dbdf14ac64",
+   "title": "Ethereum Researchers Recommend Keccak-256 as Core Post-Quantum Hash",
+   "link": "https://cryptopotato.com/ethereum-researchers-recommend-keccak-256-as-core-post-quantum-hash/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T19:45:14.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "676a93d5845b1c5d",
+   "title": "Bitcoin miners hit by hashrate hijacking attack exploiting unencrypted connections",
+   "link": "https://www.theblock.co/news/ecosystems/2026-11-25-bitcoin-miners-hit-hashrate-hijacking-attack-exploiting-unencrypted-connections-446723",
+   "source": "The Block",
+   "date": "2026-11-25T19:37:10.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "hack"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "b3f8cc0c2a8b06a3",
+   "title": "Fidelity files for spot Chainlink ETF with planned Nasdaq listing",
+   "link": "https://www.theblock.co/news/business/2026-11-25-fidelity-chainlink-etf-nasdaq-listing-446735",
+   "source": "The Block",
+   "date": "2026-11-25T19:32:42.000Z",
+   "coins": [
+    "LINK"
+   ],
+   "important": true,
+   "tags": [
+    "listing",
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "1a71e1e0d92a9036",
+   "title": "Bitcoin Sentiment Can Turn Quickly, British Strategy CEO Says",
+   "link": "https://u.today/bitcoin-sentiment-can-turn-quickly-british-strategy-ceo-says",
+   "source": "U.Today",
+   "date": "2026-11-25T19:13:08.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bdc43d85741ba79e",
+   "title": "Ethereum Foundation backs Keccak-256 to counter quantum, AI threats",
+   "link": "https://cointelegraph.com/news/ethereum-foundation-keccak-256-counter-quantum-ai-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-25T18:54:51.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ec2b40c3101ded6a",
+   "title": "Switzerland Picks 57 Countries for Crypto Tax Data Sharing Starting in 2028",
+   "link": "https://bitcoinmagazine.com/news/switzerland-57-countries-crypto-tax",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T18:40:05.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "587fcf0cba5a7ebc",
+   "title": "Bithumb Says October Hack Exposed Passports, Bank Accounts and Wallet Addresses",
+   "link": "https://bitcoinmagazine.com/news/bithumb-hack-exposed-passports-wallet-addresses",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T18:15:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "hack"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a1b2624b036cc780",
+   "title": "DOJ Targets 800 Defendants in Largest-Ever Scam Crackdown, Including Crypto Fraud",
+   "link": "https://bitcoinmagazine.com/news/doj-largest-ever-scam-crackdown-crypto",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T17:50:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a789f667ba83f7d1",
+   "title": "'This time actually seems different': Crypto veterans brace for more pain as bitcoin tumbles",
+   "link": "https://www.coindesk.com/markets/2026/11/25/this-time-actually-seems-different-crypto-veterans-brace-for-more-pain-as-bitcoin-tumbles",
+   "source": "CoinDesk",
+   "date": "2026-11-25T17:38:33.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "809d32fd8f008ad2",
+   "title": "Bitcoin falls toward $57K amid US tariff fears, hot PCE data as Nasdaq drops 4%",
+   "link": "https://cointelegraph.com/markets/bitcoin-falls-57k-us-tariff-pce-data-nasdaq-drops?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-25T17:33:22.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "7705bdbc02f455fb",
+   "title": "Bitcoin falls below $58,000 as CoinShares’ Butterfill sees ‘tail end of the bear market’",
+   "link": "https://www.theblock.co/news/markets/2026-11-25-bitcoin-falls-below-58000-coinshares-butterfill-sees-tail-end-bear-market-446678",
+   "source": "The Block",
+   "date": "2026-11-25T17:26:55.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "42e8ec811a38ead6",
+   "title": "HRF Announces Funding of Seven Bitcoin Projects for People Living Under Authoritarian Regimes",
+   "link": "https://bitcoinmagazine.com/news/hrf-bitcoin-development-seven-projects",
+   "source": "Bitcoin Magazine",
+   "date": "2026-11-25T17:22:30.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "05127efd59660a6f",
+   "title": "Ukraine Passes Bill to Legalize Bitcoin and Crypto, Sets 18% Tax on Gains",
+   "link": "https://cryptopotato.com/ukraine-passes-bill-to-legalize-bitcoin-and-crypto-sets-18-tax-on-gains/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T17:22:04.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "d28306d8ed872470",
+   "title": "Elon Musk’s X Wins Court Judgment Against Alleged Bitcoin Bot Farm Operators",
+   "link": "https://decrypt.co/383985/elon-musk-x-court-judgment-bitcoin-bot-farm-operators",
+   "source": "Decrypt",
+   "date": "2026-11-25T17:16:02.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "f7cd5935226ee942",
+   "title": "Hyperliquid’s HYPE will join bitcoin, ether and more in Franklin Templeton’s crypto ETF",
+   "link": "https://www.theblock.co/news/markets/2026-11-25-franklin-templeton-ezpz-etf-adds-hyperliquid-hype-446686",
+   "source": "The Block",
+   "date": "2026-11-25T16:54:15.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "56aecf8aa735cd7c",
+   "title": "Bitcoin Falls Further as Inflation, Trump Tariffs and AI Selloff Rattle Markets",
+   "link": "https://decrypt.co/383967/bitcoin-sinks-inflation-trump-tariffs-ai-selloff",
+   "source": "Decrypt",
+   "date": "2026-11-25T16:52:50.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "96f6d343548c3cca",
+   "title": "Bitcoin Recovery: What Seven Previous Market Lows Tell Investors",
+   "link": "https://cryptopotato.com/bitcoin-recovery-what-seven-previous-market-lows-tell-investors/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T16:32:02.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "dff5612e55f1fce7",
+   "title": "Crypto Long & Short: Bitcoin investors can’t keep ignoring Japan",
+   "link": "https://www.coindesk.com/coindesk-indices/2026/11/25/crypto-long-and-short-bitcoin-investors-can-t-keep-ignoring-japan",
+   "source": "CoinDesk",
+   "date": "2026-11-25T15:59:44.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "7d8a1e98366544e9",
+   "title": "Morgan Stanley Shares $1.96 Trillion Portfolio Update: Heavy Bitcoin Focus, XRP Exposure",
+   "link": "https://u.today/morgan-stanley-shares-196-trillion-portfolio-update-heavy-bitcoin-focus-xrp-exposure",
+   "source": "U.Today",
+   "date": "2026-11-25T15:48:05.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "fc72b7f03f8249c0",
+   "title": "Ethereum Price Analysis: Where Is ETH’s Bottom as the Breakdown Accelerates?",
+   "link": "https://cryptopotato.com/ethereum-price-analysis-where-is-eths-bottom-as-the-breakdown-accelerates/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T14:44:45.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "4abeb5d7e7bf4074",
+   "title": "BTC Price Slides Again as US PCE Inflation Posts Second-Highest Reading Since Early 2023",
+   "link": "https://cryptopotato.com/btc-price-slides-again-as-us-pce-inflation-posts-second-highest-reading-since-early-2023/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T13:43:56.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "62f5e52fa9f6336d",
+   "title": "Morning Minute: Ethereum Focuses on Security As AI Threats Rise",
+   "link": "https://decrypt.co/383945/morning-minute-ethereum-focuses-on-security-as-ai-threats-rise",
+   "source": "Decrypt",
+   "date": "2026-11-25T13:41:38.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "de5a79305eea8c83",
+   "title": "Ripple Partner SBI Launches $2.3 Trillion-Backed Solana Push in Japan: Main Crypto News This Morning",
+   "link": "https://u.today/ripple-partner-sbi-launches-23-trillion-backed-solana-push-in-japan-main-crypto-news-this-morning",
+   "source": "U.Today",
+   "date": "2026-11-25T13:14:04.000Z",
+   "coins": [
+    "BTC",
+    "SOL"
+   ],
+   "important": true,
+   "tags": [
+    "alianza"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "a81241c00545eb40",
+   "title": "Ethereum (ETH) Under Pressure as Whales Cash Out: What’s Next for the Price?",
+   "link": "https://cryptopotato.com/ethereum-eth-under-pressure-as-whales-cash-out-whats-next-for-the-price/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T12:58:30.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "39ac4962b070e14e",
+   "title": "Chainlink's (LINK) Death Cross Is Confirmed: Price Analysis",
+   "link": "https://u.today/price-analysis/chainlinks-link-death-cross-is-confirmed-price-analysis",
+   "source": "U.Today",
+   "date": "2026-11-25T12:30:00.000Z",
+   "coins": [
+    "LINK"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "9de0957d72f816db",
+   "title": "Ether, DeFi fall twice as hard as bitcoin as equities selloff resumes",
+   "link": "https://www.coindesk.com/markets/2026/11/25/ether-defi-fall-twice-as-hard-as-bitcoin-as-equities-selloff-resumes",
+   "source": "CoinDesk",
+   "date": "2026-11-25T11:57:50.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "832b59fd38834106",
+   "title": "Italy’s UniCredit launches six-year bitcoin certificate with gains capped at 65%",
+   "link": "https://www.coindesk.com/business/2026/11/25/italy-s-unicredit-debuts-six-year-bitcoin-certificate-with-100-capital-protection-and-65-cap",
+   "source": "CoinDesk",
+   "date": "2026-11-25T11:51:54.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "649b2b5312b0c814",
+   "title": "Japan’s SBI, SMFG launch Solana venture for stablecoins, tokenization",
+   "link": "https://cointelegraph.com/news/sbi-smfg-solana-global-stablecoin-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "date": "2026-11-25T11:49:54.000Z",
+   "coins": [
+    "SOL"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "2e866d99f7f90169",
+   "title": "Gold's haven status has lost its edge over bitcoin, and the Fed's to blame",
+   "link": "https://www.coindesk.com/markets/2026/11/25/bitcoin-hasn-t-paid-its-holders-for-the-risk-it-carries-and-now-gold-is-doing-the-same",
+   "source": "CoinDesk",
+   "date": "2026-11-25T11:30:32.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "4316e03c9dffd238",
+   "title": "Hyperliquid Leads Altcoin Losses as Bitcoin Slips Below $59K",
+   "link": "https://decrypt.co/383938/hyperliquid-leads-altcoin-losses-as-bitcoin-slips-below-59k",
+   "source": "Decrypt",
+   "date": "2026-11-25T11:23:57.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bfb2bf473ea9a58e",
+   "title": "Bitcoin (BTC) For $99,000? Bitcoin Refraction Model Puts a \"Fair\" Price",
+   "link": "https://u.today/bitcoin-btc-for-99000-bitcoin-refraction-model-puts-a-fair-price",
+   "source": "U.Today",
+   "date": "2026-11-25T10:15:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "8540e7dded41c3aa",
+   "title": "HYPE Tanks by Over 8%, BTC Price Slides Below $59K: Market Watch",
+   "link": "https://cryptopotato.com/hype-tanks-by-over-8-btc-price-slides-below-59k-market-watch/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T10:11:40.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bbedcb21d2f46044",
+   "title": "Bitcoin’s Longest Bear Market Is Here, But Grayscale Says Crypto May Be Oversold",
+   "link": "https://cryptopotato.com/bitcoins-longest-bear-market-is-here-but-grayscale-says-crypto-may-be-oversold/",
+   "source": "CryptoPotato",
+   "date": "2026-11-25T06:24:27.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "e5ae4d83314b87b2",
+   "title": "End of Crypto Trading? How AI Replaces Ones Who Pumped Bitcoin (BTC)",
+   "link": "https://u.today/opinions/end-of-crypto-trading-how-ai-replaces-ones-who-pumped-bitcoin-btc",
+   "source": "U.Today",
+   "date": "2026-11-24T22:30:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "630a4cb9e5e2f910",
+   "title": "US Moves to Recover $1.1 Billion From Binance Hack, Saylor's Strategy Buys 457 BTC, XRP Briefly Reclaims $1 — U.Today Crypto Digest",
+   "link": "https://u.today/us-moves-to-recover-11-billion-from-binance-hack-saylors-strategy-buys-457-btc-xrp-briefly-reclaims",
+   "source": "U.Today",
+   "date": "2026-11-24T22:07:47.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "hack"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "c190ab57b96713b8",
+   "title": "Coldcard Bitcoin Exploit, Revisited: How a Hidden Flaw Survived Years of Audits",
+   "link": "https://decrypt.co/383930/coldcard-bitcoin-exploit-how-hidden-flaw-survived-years-audits",
+   "source": "Decrypt",
+   "date": "2026-11-24T21:16:02.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": true,
+   "tags": [
+    "hack"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ac564b69812efd28",
+   "title": "Ethereum Foundation Says AI Is a More Urgent Threat Than Quantum Computing",
+   "link": "https://decrypt.co/383927/ethereum-foundation-ai-more-urgent-threat-quantum-computing",
+   "source": "Decrypt",
+   "date": "2026-11-24T20:36:02.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "394ed7bf27cd2c53",
+   "title": "LINK, AAVE and UNI Now Supported by Fidelity",
+   "link": "https://u.today/link-aave-and-uni-now-supported-by-fidelity",
+   "source": "U.Today",
+   "date": "2026-11-24T20:09:39.000Z",
+   "coins": [
+    "LINK"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ac125d3105b422d2",
+   "title": "Bitcoin Losses Are the Worst Since FTX. Is the Bottom Near?",
+   "link": "https://decrypt.co/383909/bitcoin-losses-worst-since-ftx-is-bottom-near",
+   "source": "Decrypt",
+   "date": "2026-11-24T19:35:32.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "d6c33d1cc0c4384b",
+   "title": "Ethereum Foundation Isn’t Waiting for Quantum Computers to Become a Threat",
+   "link": "https://cryptopotato.com/ethereum-foundation-isnt-waiting-for-quantum-computers-to-become-a-threat/",
+   "source": "CryptoPotato",
+   "date": "2026-11-24T19:24:19.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "c3a5e833a6d2ccda",
+   "title": "What the CFTC’s New Crypto Reserves Guidance Actually Allows—And What It Doesn’t",
+   "link": "https://decrypt.co/383906/cftc-new-crypto-reserves-guidance-actually-allows-what-it-doesnt",
+   "source": "Decrypt",
+   "date": "2026-11-24T18:55:27.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": true,
+   "tags": [
+    "regulación"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "53997e5117987a69",
+   "title": "Wall Street and Crypto Are in 'Extreme Fear'. What's Spooking Investors?",
+   "link": "https://decrypt.co/383898/wall-street-crypto-extreme-whats-spooking-investors",
+   "source": "Decrypt",
+   "date": "2026-11-24T18:16:02.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "2fda61751058ee9d",
+   "title": "These 5 Tokens Beat Bitcoin Amid AI-Driven Market Rout",
+   "link": "https://cryptopotato.com/these-5-tokens-beat-bitcoin-amid-ai-driven-market-rout/",
+   "source": "CryptoPotato",
+   "date": "2026-11-24T18:03:19.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "f1ff8455fac99e9f",
+   "title": "UniCredit Opens Bitcoin Certificate to Italian Retail Clients With 65% Return Cap",
+   "link": "https://cryptopotato.com/unicredit-opens-bitcoin-certificate-to-italian-retail-clients-with-65-return-cap/",
+   "source": "CryptoPotato",
+   "date": "2026-11-24T16:58:58.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "aed2c2ae01715e13",
+   "title": "Saylor Spots New Role for Bitcoin",
+   "link": "https://u.today/saylor-spots-new-role-for-bitcoin",
+   "source": "U.Today",
+   "date": "2026-11-24T16:27:03.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "230098ea3d5a8a84",
+   "title": "Grayscale Confirms Bitcoin’s Record Bear Market",
+   "link": "https://u.today/grayscale-confirms-bitcoins-record-bear-market",
+   "source": "U.Today",
+   "date": "2026-11-24T15:42:43.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "fdc90999e42c4687",
+   "title": "XRP Completes Key Golden Cross Against BTC, but Can It Reclaim $1?",
+   "link": "https://u.today/xrp-completes-key-golden-cross-against-btc-but-can-it-reclaim-1",
+   "source": "U.Today",
+   "date": "2026-11-24T15:16:23.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ff116e85fbe28254",
+   "title": "Bitcoin, XRP Hit by $875 Million Squeeze After Nvidia Euphoria Fades: Main Crypto News This Morning",
+   "link": "https://u.today/bitcoin-xrp-hit-by-875-million-squeeze-after-nvidia-euphoria-fades-main-crypto-news-this-morning",
+   "source": "U.Today",
+   "date": "2026-11-24T13:14:05.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "02f5c0e82729ffdd",
+   "title": "Solana Validators Can Now Stop Block Processing",
+   "link": "https://u.today/solana-validators-can-now-stop-block-processing",
+   "source": "U.Today",
+   "date": "2026-11-24T11:30:00.000Z",
+   "coins": [
+    "SOL"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "321377b591e8aecc",
+   "title": "Ethereum Foundation Sounds Alarm Over AI Threats",
+   "link": "https://u.today/ethereum-foundation-sounds-alarm-over-ai-threats",
+   "source": "U.Today",
+   "date": "2026-11-24T06:54:22.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "739d0777c75b38e5",
+   "title": "Bitcoin Bloodbath Fails to Stop Michael Saylor's Buying Spree",
+   "link": "https://u.today/bitcoin-bloodbath-fails-to-stop-michael-saylors-buying-spree",
+   "source": "U.Today",
+   "date": "2026-11-23T16:26:15.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "53148d992324262e",
+   "title": "Peter Brandt Softens Bitcoin (BTC) Warning as Price Rebounds to $63,000",
+   "link": "https://u.today/peter-brandt-softens-bitcoin-btc-warning-as-price-rebounds-to-63000",
+   "source": "U.Today",
+   "date": "2026-11-23T15:51:20.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "500fe41a6b41dc38",
+   "title": "Solana Flips Bitcoin and XRP in Weekly ETF Performance",
+   "link": "https://u.today/solana-flips-bitcoin-and-xrp-in-weekly-etf-performance",
+   "source": "U.Today",
+   "date": "2026-11-23T15:43:02.000Z",
+   "coins": [
+    "BTC",
+    "ETH",
+    "SOL"
+   ],
+   "important": true,
+   "tags": [
+    "etf"
+   ],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "83a6d7248b1b914e",
+   "title": "XRP, BTC, SHIB Surge as Nvidia Reinstates Huang",
+   "link": "https://u.today/xrp-btc-shib-surge-as-nvidia-reinstates-huang",
+   "source": "U.Today",
+   "date": "2026-11-23T14:02:02.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "bb2bafa5cdccc879",
+   "title": "Ethereum Outflows Hit All-Time Low on Binance",
+   "link": "https://u.today/ethereum-outflows-hit-all-time-low-on-binance",
+   "source": "U.Today",
+   "date": "2026-11-23T11:12:40.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "0f5977655d137626",
+   "title": "'I Hate Risk’: Ripple CTO Emeritus Explains XRP and Bitcoin Sell-Off",
+   "link": "https://u.today/i-hate-risk-ripple-cto-emeritus-explains-xrp-and-bitcoin-sell-off",
+   "source": "U.Today",
+   "date": "2026-11-23T10:59:20.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ed81622dd08c981c",
+   "title": "Robert Kiyosaki Reveals Why He Is Buying Bitcoin and Ethereum",
+   "link": "https://u.today/robert-kiyosaki-reveals-why-he-is-buying-bitcoin-and-ethereum",
+   "source": "U.Today",
+   "date": "2026-11-23T05:41:25.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "ff49a86a0aca511f",
+   "title": "Top Weekly Crypto News: Bitcoin Crashes to $55,000, Ripple's RLUSD Enters Top Five Stablecoins, Shiba Inu Sees 684 Billion SHIB Move",
+   "link": "https://u.today/top-weekly-crypto-news-bitcoin-crashes-to-55000-ripples-rlusd-enters-top-five-stablecoins-shiba-inu",
+   "source": "U.Today",
+   "date": "2026-11-23T00:15:50.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "b7b86d35464a66e1",
+   "title": "Investor Bill Miller Says Bitcoin Is Easier to Value than AI",
+   "link": "https://u.today/investor-bill-miller-says-bitcoin-is-easier-to-value-than-ai",
+   "source": "U.Today",
+   "date": "2026-11-22T19:21:25.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "6e4d4667eebf9c8d",
+   "title": "Bitcoin's (BTC) Worst Is Behind After $55,000 Low, 4-Year Cycle Theory Suggests",
+   "link": "https://u.today/bitcoins-btc-worst-is-behind-after-55000-low-4-year-cycle-theory-suggests",
+   "source": "U.Today",
+   "date": "2026-11-22T14:53:20.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "e65023a806743ab1",
+   "title": "Adam Back Explains Why Bitcoin (BTC) Fell to $17,000 on Kraken's Canadian Dollar Market",
+   "link": "https://u.today/adam-back-explains-why-bitcoin-btc-fell-to-17000-on-krakens-canadian-dollar-market",
+   "source": "U.Today",
+   "date": "2026-11-22T12:58:15.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "703c83b2070eaafd",
+   "title": "Ethereum Drafts New Gas Rules for Validator Deposits",
+   "link": "https://u.today/ethereum-drafts-new-gas-rules-for-validator-deposits",
+   "source": "U.Today",
+   "date": "2026-11-22T09:48:00.000Z",
+   "coins": [
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "85690ce0d27e68bf",
+   "title": "Anthony Scaramucci Predicts Bitcoin Bottom This Week",
+   "link": "https://u.today/anthony-scaramucci-predicts-bitcoin-bottom-this-week",
+   "source": "U.Today",
+   "date": "2026-11-22T08:04:00.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "f4fa4e0a0c9fa5b7",
+   "title": "Bitcoin Trading Volume Surges to Highest Level Since February",
+   "link": "https://u.today/bitcoin-trading-volume-surges-to-highest-level-since-february",
+   "source": "U.Today",
+   "date": "2026-11-22T06:48:41.000Z",
+   "coins": [
+    "BTC"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  },
+  {
+   "id": "5379e11fb84a2fb5",
+   "title": "Ethereum Foundation Sells ETH as Bitcoin (BTC) Price Drops to 2-Year Low",
+   "link": "https://u.today/ethereum-foundation-sells-eth-as-bitcoin-btc-price-drops-to-2-year-low",
+   "source": "U.Today",
+   "date": "2026-11-21T16:41:10.000Z",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "important": false,
+   "tags": [],
+   "found": "2026-11-26T19:03:01.471Z"
+  }
+ ]
+}

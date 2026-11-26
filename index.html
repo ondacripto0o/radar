@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1C2025">
+<meta name="description" content="Mis gráficos, dibujos, cartera y noticias">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="format-detection" content="telephone=no">
+<title>Radar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="vendor/lightweight-charts.mjs">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/trading" aria-label="Radar, inicio">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <rect x="3" y="7" width="4" height="9" rx="1" fill="#E9A23B"/><rect x="4.5" y="4" width="1" height="15" fill="#E9A23B"/>
+      <rect x="9" y="4" width="4" height="8" rx="1" fill="#7B8794"/><rect x="10.5" y="2" width="1" height="13" fill="#7B8794"/>
+      <rect x="15" y="9" width="4" height="9" rx="1" fill="#E9A23B"/><rect x="16.5" y="6" width="1" height="14" fill="#E9A23B"/>
+    </svg>
+    <span>Radar</span>
+  </a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#/trading" data-nav="trading">Trading</a>
+    <a href="#/cartera" data-nav="cartera">Cartera</a>
+    <a href="#/watchlist" data-nav="watchlist">Watchlist</a>
+    <a href="#/noticias" data-nav="noticias">Noticias</a>
+    <a href="#/checkins" data-nav="checkins">Check-ins</a>
+    <a href="#/ajustes" data-nav="ajustes">Ajustes</a>
+  </nav>
+  <a class="status" id="status" href="#/ajustes" title="Estado del guardado">Guardado ✓</a>
+</header>
+
+<main id="main"></main>
+
+<nav class="bottomnav" aria-label="Secciones">
+  <a href="#/trading" data-nav="trading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 7v10M18 3v14" /><rect x="4.5" y="8" width="3" height="7" rx=".5"/><rect x="10.5" y="9" width="3" height="5" rx=".5"/><rect x="16.5" y="6" width="3" height="7" rx=".5"/></svg>Trading</a>
+  <a href="#/cartera" data-nav="cartera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg>Cartera</a>
+  <a href="#/watchlist" data-nav="watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watchlist</a>
+  <a href="#/noticias" data-nav="noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Noticias</a>
+  <a href="#/checkins" data-nav="checkins"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg>Check-ins</a>
+  <a href="#/ajustes" data-nav="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ajustes</a>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
