@@ -1,7 +1,7 @@
 // Service worker: guarda la app en el móvil para que abra sin conexión.
 // Con conexión siempre intenta la versión más nueva (así ves los cambios al publicar);
 // sin conexión usa la copia guardada. Los precios y GitHub no pasan por aquí.
-const VERSION = "radar-v2";
+const VERSION = "radar-v3";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png",
@@ -14,11 +14,14 @@ const SHELL = [
   "js/draw/drawings.js", "js/draw/editor.js", "js/draw/layer.js", "js/draw/model.js", "js/draw/position.js", "js/draw/render.js", "js/draw/state.js",
   "js/sync/backup.js", "js/sync/github.js", "js/sync/merge.js", "js/sync/sync.js",
   "js/views/ajustes.js", "js/views/checkin.js", "js/views/dibujos.js", "js/views/listas.js", "js/views/noticias.js", "js/views/perf.js", "js/views/pickers.js", "js/views/trading.js",
-  "data-repo/scripts/news.mjs", "data-repo/.github/workflows/news.yml",
+  "data-repo/scripts/news.mjs", "data-repo/workflows/news.yml",
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // uno a uno: si falta algún archivo, el resto se guarda igual
+  e.waitUntil(caches.open(VERSION)
+    .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => console.warn("SW: no se pudo guardar", u)))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {

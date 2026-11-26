@@ -81,7 +81,7 @@ export async function installNewsAction() {
   if (!gh) throw new Error("Conecta GitHub primero");
   const files = [
     ["scripts/news.mjs", "data-repo/scripts/news.mjs"],
-    [".github/workflows/news.yml", "data-repo/.github/workflows/news.yml"],
+    [".github/workflows/news.yml", "data-repo/workflows/news.yml"],
   ];
   const tree = await gh.tree();
   for (const [path, local] of files) {

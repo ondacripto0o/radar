@@ -30,6 +30,7 @@ No hace falta saber programar. Son unos 20 minutos, una sola vez. Todo es gratis
    - Hay que arrastrar lo que hay **dentro** de la carpeta, no la carpeta `radar` entera.
    - Espera a que termine de subir todo (verás la lista de archivos).
 6. Abajo pulsa el botón verde **Commit changes**.
+7. Al arrastrar, Windows se salta el archivo `.nojekyll` (por empezar con punto). Créalo a mano: **Add file → Create new file**, nombre `.nojekyll`, contenido vacío → **Commit changes**. Solo hace falta la primera vez.
 7. Arriba, en las pestañas del repo, entra en **Settings** (Configuración) → en el menú de la izquierda, **Pages**.
 8. En **Branch** elige **main**, al lado deja **/ (root)**, y pulsa **Save**.
 9. Espera 1–2 minutos y recarga la página. Arriba saldrá: **«Your site is live at https://tu-usuario.github.io/radar/»**. ¡Esa es la dirección de tu app! Guárdala en favoritos.

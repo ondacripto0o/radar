@@ -5,9 +5,11 @@ La app los lee y escribe con tu token. Cada guardado es un commit: el historial 
 
 ## Noticias de la cartera
 
-Sube a este repo estos dos archivos (respetando las carpetas):
+Lo más fácil: en la app, **Noticias → Activar noticias** (los instala sola).
 
-- `.github/workflows/news.yml`
+A mano: crea en `radar-data` estos dos archivos con el contenido de los de esta carpeta:
+
+- `.github/workflows/news.yml` ← contenido de `workflows/news.yml` (en `radar-data` sí tiene que ir dentro de `.github/workflows/`)
 - `scripts/news.mjs`
 
 La Action se ejecuta sola cada 3 horas y crea o actualiza `news.json`.
