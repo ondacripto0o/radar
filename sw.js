@@ -1,7 +1,7 @@
 // Service worker: guarda la app en el móvil para que abra sin conexión.
 // Con conexión siempre intenta la versión más nueva (así ves los cambios al publicar);
 // sin conexión usa la copia guardada. Los precios y GitHub no pasan por aquí.
-const VERSION = "radar-v10";
+const VERSION = "radar-v12";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png",

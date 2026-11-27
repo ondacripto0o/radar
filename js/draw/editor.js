@@ -320,7 +320,7 @@ export function positionSheet(sym, id) {
         <label>TP1 precio<input class="inp" type="number" step="any" data-p="1" value="${+d.points[1].p.toPrecision(8)}"></label>
         <label>$ en TP1 <small>(p. ej. 1,114)</small><input class="inp" type="number" step="any" min="0" data-tp1usd value="${d.trade?.tp1Usd || ""}" placeholder="vacío = usa el %"></label>
         <label>TP2 precio <small>(vacío = sin TP2)</small><input class="inp" type="number" step="any" data-tp2 value="${hasTp2 ? +d.points[3].p.toPrecision(8) : ""}"></label>
-        <label>% que cierras en TP1 <small>(si no pones $)</small><input class="inp" type="number" min="0" max="100" step="5" data-k="tp1Share" value="${acc.tp1Share ?? 50}"></label>
+        <label>% que cierras en TP1 <small>(si no pones $)</small><input class="inp" type="number" min="0" max="100" step="5" data-k="tp1Share" value="${acc.tp1Share || 50}"></label>
       </div>
       <div class="symgroup">Cuenta</div>
       <div class="form2">

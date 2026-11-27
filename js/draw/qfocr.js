@@ -121,7 +121,7 @@ export function parseQuantfury(text) {
   const ORD = /(\d[\d,.]*)\s*(?:a\s*[t1l]|[23]a?t|a(?=0)|3(?=0\.))\s*(\d[\d,.]*)/gi;
   for (const m of t.matchAll(ORD)) {
     const price = fixPrice(m[2], ref);
-    const vs = amountVariants(m[1]);
+    const vs = amountVariants(m[1]).filter(v => v >= 10); // "+$30.24" no es una orden de $5
     if (price && vs.length) raws.push({ vs, price });
   }
   // En Quantfury el stop cubre todo el tamaño y los targets lo suman (1,114 + 136 = 1,250).
@@ -133,18 +133,24 @@ export function parseQuantfury(text) {
   const cands = new Set([...(out._notionalRaw ? amountVariants(out._notionalRaw) : []), ...raws.flatMap(o => o.vs)]);
   let best = { n: out.notional, score: -1, pickT: null };
   for (const n of cands) {
-    let score = out._notionalRaw && amountVariants(out._notionalRaw).includes(n) ? 1 : 0;
+    // pesa más lo leído al lado de SHORT/LONG; luego que el stop lo confirme; luego que los targets lo sumen
+    let score = out._notionalRaw && amountVariants(out._notionalRaw).includes(n) ? 3 : 0;
     if (stopsR.some(o => o.vs.some(v => near(v, n)))) score += 2;
-    // targets: combinación de variantes (≤ n) que sume n
+    // targets: combinación de variantes (≤ n) que sume n (con uno solo no prueba nada)
     let pickT = tgtsR.map(o => o.vs.filter(v => v <= n * 1.02).sort((a, b) => b - a)[0] ?? o.vs[0]);
-    if (tgtsR.length && tgtsR.length <= 3) {
+    if (tgtsR.length >= 2 && tgtsR.length <= 3) {
       const combos = tgtsR.reduce((acc, o) => acc.flatMap(c => o.vs.map(v => [...c, v])), [[]]);
       const hit = combos.find(c => near(c.reduce((s, v) => s + v, 0), n));
       if (hit) { pickT = hit; score += 2; }
     }
     if (score > best.score || (score === best.score && n < best.n)) best = { n, score, pickT };
   }
-  if (best.score >= 0) out.notional = best.n;
+  // solo se cambia el tamaño si algo lo confirma (el stop o la suma de targets); si no, mejor vacío que inventado
+  if (best.score >= 2) out.notional = best.n;
+  else if (out._notionalRaw) { const vs = amountVariants(out._notionalRaw); out.notional = vs.length === 1 ? vs[0] : null; }
+  else out.notional = null;
+  // si hay varios "stops", primero el que cubre el tamaño
+  if (out.notional) stopsR.sort((a, b) => (b.vs.some(v => near(v, out.notional)) ? 1 : 0) - (a.vs.some(v => near(v, out.notional)) ? 1 : 0));
   const orders = [
     ...stopsR.map(o => ({ usd: o.vs.find(v => near(v, out.notional)) ?? o.vs[0], price: o.price })),
     ...tgtsR.map((o, i) => ({ usd: best.pickT?.[i] ?? o.vs[0], price: o.price })),
@@ -212,36 +218,52 @@ async function buttonCrops(blob) {
 /** Lee la captura (Blob/File de imagen) y devuelve los datos. onProgress(0..1) */
 export async function readQuantfury(blob, onProgress) {
   const T = await loadTesseract();
-  const steps = [2, 3];
+  // tres lecturas distintas (tamaños y modo "texto suelto", mejor para las dos columnas Stop/Target)
+  const steps = [{ scale: 2, psm: "3" }, { scale: 3, psm: "3" }, { scale: 3, psm: "11" }];
   const parses = [], raws = [];
-  for (const [i, scale] of steps.entries()) {
-    const r = await T.recognize(await prepare(blob, { scale }), "eng", {
-      logger: m => { if (m.status === "recognizing text") onProgress?.((i + m.progress) / (steps.length + 1)); },
-    });
-    raws.push(r.data.text);
-    parses.push(parseQuantfury(r.data.text));
-  }
-  // se queda con lo mejor de cada lectura
+  const worker = await T.createWorker("eng");
+  try {
+    for (const [i, s] of steps.entries()) {
+      await worker.setParameters({ tessedit_pageseg_mode: s.psm });
+      const r = await worker.recognize(await prepare(blob, { scale: s.scale }));
+      onProgress?.((i + 1) / (steps.length + 1));
+      raws.push(r.data.text);
+      parses.push(parseQuantfury(r.data.text));
+    }
+  } finally { await worker.terminate(); }
+  // Las lecturas "votan": gana el valor que más se repite (el ruido de una sola lectura no cuela)
+  const mode = vals => {
+    const c = new Map();
+    for (const v of vals) if (v != null) { const k = typeof v === "number" ? +v.toPrecision(8) : v; c.set(k, (c.get(k) || 0) + 1); }
+    return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  };
   const pick = k => parses.map(p => p[k]).find(v => v != null) ?? null;
-  const out = { side: pick("side"), notional: pick("notional"), entry: pick("entry"), sell: pick("sell"), buy: pick("buy") };
-  const score = p => (p.stop != null ? 2 : 0) + p.targets.length;
-  const best = [...parses].sort((a, b) => score(b) - score(a))[0];
-  if (out.entry != null && best.entry == null && raws.length) {
-    const re = parseQuantfury(raws[parses.indexOf(best)] + `\n${out.entry}\nPrice Sold`);
-    Object.assign(best, { stop: re.stop, targets: re.targets });
-  }
-  out.stop = best.stop ?? parses.map(p => p.stop).find(v => v != null) ?? null;
-  // tamaño: el de la lectura que mejor cuadra con las órdenes
-  const sizes = parses.map(p => p.notional).filter(v => v != null);
-  const maxOrder = Math.max(0, ...parses.flatMap(p => p.targets.map(t => t.usd)), ...parses.map(p => p.notional || 0).filter(v => sizes.length > 1 && v));
-  if (best.notional != null) out.notional = best.notional;
-  else if (sizes.length) out.notional = sizes.sort((a, b) => Math.abs(a - maxOrder) - Math.abs(b - maxOrder))[0];
-  // objetivos: se juntan los de todas las lecturas (una puede haberse saltado alguno)
-  const all = [];
-  for (const p of [best, ...parses]) for (const tg of p.targets)
-    if (!all.some(x => Math.abs(x.price - tg.price) / tg.price < 0.002)) all.push(tg);
+  const out = { side: mode(parses.map(p => p.side)), entry: mode(parses.map(p => p.entry)), sell: pick("sell"), buy: pick("buy") };
+  // las lecturas que no vieron la entrada se repasan con ella (para separar bien stop y objetivos)
+  parses.forEach((p, i) => {
+    if (p.entry == null && out.entry != null) parses[i] = parseQuantfury(raws[i] + `\n${out.entry}\nPrice ${out.side === "long" ? "Bought" : "Sold"}`);
+  });
+  out.notional = mode(parses.map(p => p.notional));
+  out.stop = mode(parses.map(p => p.stop));
   const ref = out.entry;
-  out.targets = ref != null ? all.sort((a, b) => Math.abs(a.price - ref) - Math.abs(b.price - ref)) : all;
+  const profitSide = pr => ref == null || !out.side || (out.side === "short" ? pr < ref : pr > ref);
+  // objetivos: se agrupan por precio (solo los del lado de beneficio) y se eligen los importes que suman el tamaño
+  const byPrice = new Map();
+  for (const p of parses) for (const tg of p.targets) {
+    if (!profitSide(tg.price) || (out.stop != null && Math.abs(tg.price - out.stop) / out.stop < 0.002)) continue;
+    const k = [...byPrice.keys()].find(x => Math.abs(x - tg.price) / tg.price < 0.002) ?? tg.price;
+    if (!byPrice.has(k)) byPrice.set(k, []);
+    byPrice.get(k).push(tg.usd);
+  }
+  const prices = [...byPrice.keys()].sort((a, b) => (ref != null ? Math.abs(a - ref) - Math.abs(b - ref) : 0)).slice(0, 3);
+  const options = prices.map(pr => [...new Set(byPrice.get(pr))]);
+  let chosen = options.map(o => mode(o));
+  if (out.notional && prices.length) {
+    const combos = options.reduce((acc, o) => acc.flatMap(c => o.map(v => [...c, v])), [[]]);
+    const hit = combos.find(c => Math.abs(c.reduce((s, v) => s + v, 0) - out.notional) / out.notional < 0.02);
+    if (hit) chosen = hit;
+  }
+  out.targets = prices.map((pr, i) => ({ usd: chosen[i], price: pr }));
   // botones naranjas SELL / BUY
   try {
     for (const crop of await buttonCrops(blob)) {
