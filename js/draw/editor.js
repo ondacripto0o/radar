@@ -9,6 +9,7 @@ import { TFS } from "../data/timeframes.js";
 import { h, esc, toast, fmtPrice, fmtPct } from "../core/util.js";
 import { askText, menu, confirmBox, sheet } from "../views/pickers.js";
 import { openCheckin } from "../views/checkin.js";
+import { readQuantfury } from "./qfocr.js";
 
 const svg = (path, extra = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}><path d="${path}"/></svg>`;
 const ICONS = {
@@ -112,7 +113,7 @@ export function selectionBar() {
     let info = "";
     if (pos) {
       const st = positionStats(d, d.trade?.account || settings().account, btcUsd());
-      info = `<span class="selinfo">R <b>${st.rr.toFixed(2)}</b>${st.rr2 != null ? `/<b>${st.rr2.toFixed(2)}</b>` : ""} · riesgo <b>${fmtUsd(st.riskUsd)}</b> · cant. <b>${st.qty != null ? +st.qty.toPrecision(4) : "—"}</b></span>`;
+      info = `<span class="selinfo">R <b>${st.rr.toFixed(2)}</b>${st.rr2 != null ? `/<b>${st.rr2.toFixed(2)}</b>` : ""} · riesgo <b>${fmtUsd(st.riskUsd)}</b> · tamaño <b>${fmtUsd(st.positionUsd)}</b></span>`;
     }
     const dash = d.style.dash || "solid";
     bar.innerHTML = `<span class="seltype">${esc(typeLabel(d.type))}</span>${info}
@@ -302,12 +303,24 @@ export function positionSheet(sym, id) {
     const prec = drawState.activeView?.prec;
     const hasTp2 = !!d.points[3];
     const dlg = sheet(`<h2>${d.type === "long" ? "Posición larga" : "Posición corta"}</h2>
-      <div class="form2">
-        <label>Entrada<input class="inp" type="number" step="any" data-p="0" value="${d.points[0].p}"></label>
+      <div class="qfpaste" tabindex="0">
+        <b>📋 Pega aquí la captura de tu orden de Quantfury (Ctrl+V)</b>
+        <span class="small">y se rellena todo solo · o <button type="button" class="lnk" data-pick>elige una imagen</button><input type="file" accept="image/*" hidden data-file></span>
+        <div class="qfstatus small"></div>
+      </div>
+      <p class="small qfhint">O cópialo a mano: <b>Price ${d.type === "long" ? "Bought" : "Sold"}</b>, el <b>tamaño en $</b>, el <b>Stop</b>, cada <b>Target</b> con su importe y los precios de los botones <b>SELL</b> y <b>BUY</b>.</p>
+      <div class="form2 qf">
+        <label>Entrada real <small>(Price ${d.type === "long" ? "Bought" : "Sold"})</small><input class="inp" type="number" step="any" data-p="0" value="${d.points[0].p}"></label>
+        <label>Tamaño en $ <small>(p. ej. 1,250)</small><input class="inp" type="number" step="any" min="0" data-notional value="${d.trade?.notional || ""}" placeholder="vacío = el sugerido"></label>
         <label>Stop (SL)<input class="inp" type="number" step="any" data-p="2" value="${d.points[2].p}"></label>
-        <label>TP1<input class="inp" type="number" step="any" data-p="1" value="${d.points[1].p}"></label>
-        <label>TP2 <small>(vacío = sin TP2)</small><input class="inp" type="number" step="any" data-tp2 value="${hasTp2 ? d.points[3].p : ""}"></label>
-        <label>% que cierras en TP1<input class="inp" type="number" min="0" max="100" step="5" data-k="tp1Share" value="${acc.tp1Share ?? 50}"></label>
+        <div class="pair2">
+          <label>SELL <small>(botón naranja)</small><input class="inp" type="number" step="any" min="0" data-sell value="${d.trade?.sellPx || ""}"></label>
+          <label>BUY<input class="inp" type="number" step="any" min="0" data-buy value="${d.trade?.buyPx || ""}"></label>
+        </div>
+        <label>TP1 precio<input class="inp" type="number" step="any" data-p="1" value="${d.points[1].p}"></label>
+        <label>$ en TP1 <small>(p. ej. 1,114)</small><input class="inp" type="number" step="any" min="0" data-tp1usd value="${d.trade?.tp1Usd || ""}" placeholder="vacío = usa el %"></label>
+        <label>TP2 precio <small>(vacío = sin TP2)</small><input class="inp" type="number" step="any" data-tp2 value="${hasTp2 ? d.points[3].p : ""}"></label>
+        <label>% que cierras en TP1 <small>(si no pones $)</small><input class="inp" type="number" min="0" max="100" step="5" data-k="tp1Share" value="${acc.tp1Share ?? 50}"></label>
       </div>
       <div class="symgroup">Cuenta</div>
       <div class="form2">
@@ -319,13 +332,12 @@ export function positionSheet(sym, id) {
       <div class="form2">
         <label>Tipo<select class="inp" data-k="riskMode"><option value="usd" ${acc.riskMode === "usd" ? "selected" : ""}>Importe fijo ($)</option><option value="pct" ${acc.riskMode === "pct" ? "selected" : ""}>% de la cuenta</option></select></label>
         <label>Riesgo en $<input class="inp" type="number" step="any" min="0" data-k="riskUsd" value="${acc.riskUsd}"></label>
-        <label>Riesgo en %<input class="inp" type="number" step="any" min="0" data-k="riskPct" value="${acc.riskPct}"></label>
-      </div>
-      <div class="symgroup">Cantidad</div>
+        <label>Riesgo en %<input class="inp" type="number" step="any" min="0" data-k="riskPct" value="${acc.riskPct}"></label>      </div>
+      <details class="howto"><summary>Cantidad en unidades (opcional)</summary>
       <div class="form2">
-        <label>Paso mínimo del broker <small>(0.001 en Quantfury; 0 = sin redondear)</small><input class="inp" type="number" step="any" min="0" data-k="qtyStep" value="${acc.qtyStep || 0}"></label>
-        <label>Cantidad que pongo de verdad <small>(vacío = la calculada)</small><input class="inp" type="number" step="any" min="0" data-qty value="${d.trade?.qty || ""}"></label>
-      </div>
+        <label>Paso mínimo del broker <small>(0 = sin redondear)</small><input class="inp" type="number" step="any" min="0" data-k="qtyStep" value="${acc.qtyStep || 0}"></label>
+        <label>Cantidad en unidades <small>(si no usas el tamaño en $)</small><input class="inp" type="number" step="any" min="0" data-qty value="${d.trade?.qty || ""}"></label>
+      </div></details>
       <div class="possum"></div>
       <label class="notefield">Nota del trade<textarea class="inp" rows="3" data-note placeholder="BE 4h conf above · sl evento mlpt · 1:3,5 · set up A">${esc(d.trade?.note || "")}</textarea></label>
       <label class="switch"><input type="checkbox" data-default><span>Usar esta cuenta y este riesgo para las próximas posiciones</span></label>
@@ -335,14 +347,23 @@ export function positionSheet(sym, id) {
       const tp2 = parseFloat(dlg.querySelector("[data-tp2]").value);
       if (isFinite(tp2)) d.points[3] = { t: d.points[1].t, p: tp2 }; else d.points.length = 3;
       dlg.querySelectorAll("[data-k]").forEach(i => { acc[i.dataset.k] = i.tagName === "SELECT" ? i.value : Math.max(0, parseFloat(i.value) || 0); });
-      d.trade = { ...(d.trade || {}), qty: parseFloat(dlg.querySelector("[data-qty]").value) || null, note: dlg.querySelector("[data-note]").value.trim() };
+      const num = sel => parseFloat(String(dlg.querySelector(sel).value).replace(",", ".")) || null;
+      const tp1Usd = num("[data-tp1usd]");
+      const notional = num("[data-notional]");
+      // spread = BUY − SELL (la app lo resta sola)
+      const sellPx = num("[data-sell]"), buyPx = num("[data-buy]");
+      const spread = sellPx && buyPx ? Math.abs(buyPx - sellPx) : d.trade?.spread || null;
+      d.trade = { ...(d.trade || {}), notional, tp1Usd, sellPx, buyPx, spread, qty: num("[data-qty]"), note: dlg.querySelector("[data-note]").value.trim() };
     };
     const summary = () => {
       read();
       const s = positionStats(d, acc, btcUsd());
       const q = v => (v != null ? +v.toPrecision(6) : "—");
-      const qtyHelp = s.manual
+      const qtyHelp = s.notional
+        ? `Tamaño <b>${fmtUsd(s.notional)}</b> (${q(s.qty)} unidades) → riesgo real <b>${fmtUsd(s.riskUsd)}</b>${s.plannedRisk != null ? ` · tu plan era ${fmtUsd(s.plannedRisk)}, que serían ${fmtUsd(s.suggestedUsd)}` : ""}${s.tp1Usd != null ? ` · TP1 ${fmtUsd(s.tp1Usd)} / TP2 ${fmtUsd(s.tp2Usd)}` : ""}.`
+        : s.manual
         ? `Pones <b>${q(s.qty)}</b> (la exacta para ${fmtUsd(s.plannedRisk)} sería ${q(s.qtyExact)}).`
+        : s.suggestedUsd != null && !s.step ? `Para arriesgar ${fmtUsd(s.plannedRisk)}: pon <b>${fmtUsd(s.suggestedUsd)}</b> en Quantfury (${q(s.qtyExact)} unidades). Cuando abras la orden, escribe arriba el tamaño real.`
         : s.step ? `Exacta ${q(s.qtyExact)} → con paso ${s.step}: <b>${q(s.qtyDown)}</b> arriesga ${fmtUsd(s.riskDown)} · <b>${q(s.qtyUp)}</b> arriesga ${fmtUsd(s.riskUp)}.`
         : `Cantidad exacta para arriesgar ${fmtUsd(s.plannedRisk)}: <b>${q(s.qtyExact)}</b>.`;
       dlg.querySelector(".possum").innerHTML = s.valid ? `
@@ -361,6 +382,38 @@ export function positionSheet(sym, id) {
     };
     dlg.querySelectorAll("input,select,textarea").forEach(i => (i.oninput = summary));
     summary();
+
+    // ---- pegar captura de Quantfury ----
+    const status = dlg.querySelector(".qfstatus");
+    const setVal = (sel, v) => { const i = dlg.querySelector(sel); if (i && v != null) i.value = +(+v).toPrecision(10); };
+    const fromImage = async blob => {
+      status.className = "qfstatus small"; status.textContent = "Leyendo la captura… (la primera vez tarda un poco más)";
+      try {
+        const r = await readQuantfury(blob, p => (status.textContent = `Leyendo la captura… ${Math.round(p * 100)} %`));
+        const got = [];
+        if (r.entry != null) { setVal('[data-p="0"]', r.entry); got.push(`entrada ${r.entry}`); }
+        if (r.notional != null) { setVal("[data-notional]", r.notional); got.push(`tamaño $${r.notional}`); }
+        if (r.stop != null) { setVal('[data-p="2"]', r.stop); got.push(`SL ${r.stop}`); }
+        if (r.targets[0]) { setVal('[data-p="1"]', r.targets[0].price); setVal("[data-tp1usd]", r.targets[0].usd); got.push(`TP1 $${r.targets[0].usd} a ${r.targets[0].price}`); }
+        if (r.targets[1]) { setVal("[data-tp2]", r.targets[1].price); got.push(`TP2 $${r.targets[1].usd} a ${r.targets[1].price}`); }
+        else if (r.targets[0]) { dlg.querySelector("[data-tp2]").value = ""; dlg.querySelector("[data-tp1usd]").value = ""; }
+        if (r.sell != null) { setVal("[data-sell]", r.sell); got.push(`SELL ${r.sell}`); }
+        if (r.buy != null) { setVal("[data-buy]", r.buy); got.push(`BUY ${r.buy}`); }
+        summary();
+        let warn = r.side && r.side !== d.type ? ` ⚠️ La captura es una ${r.side === "short" ? "CORTA" : "LARGA"} y esta posición es ${d.type === "short" ? "corta" : "larga"}.` : "";
+        if (r.buyDoubt) warn += " ⚠️ No he leído bien el BUY: escríbelo a mano.";
+        status.className = "qfstatus small " + (got.length >= 4 && !warn ? "up" : "warnt");
+        status.textContent = got.length ? `Leído: ${got.join(" · ")}. Revísalo y pulsa Guardar.${warn}` : "No he podido leer los datos. Prueba con una captura más grande o rellénalo a mano.";
+      } catch (e) {
+        status.className = "qfstatus small down"; status.textContent = e.message;
+      }
+    };
+    dlg.addEventListener("paste", e => {
+      const file = [...(e.clipboardData?.items || [])].find(it => it.type.startsWith("image/"))?.getAsFile();
+      if (file) { e.preventDefault(); fromImage(file); }
+    });
+    dlg.querySelector("[data-pick]").onclick = () => dlg.querySelector("[data-file]").click();
+    dlg.querySelector("[data-file]").onchange = e => { const f = e.target.files[0]; if (f) fromImage(f); e.target.value = ""; };
     const save = async () => {
       read();
       await D.update(sym, id, { points: d.points, trade: { ...d.trade, account: { ...acc } } });

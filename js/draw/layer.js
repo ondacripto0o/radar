@@ -98,9 +98,21 @@ export class DrawingLayer {
 
   geom() {
     const ts = this.chart.timeScale();
+    // la librería solo convierte bien índices ENTEROS: un punto "entre velas" (p. ej. una hora de 1h
+    // vista en 4h, o el final de un trade en el futuro) se interpola entre las dos velas vecinas
+    const xOf = t => {
+      const l = this.tToL(t);
+      if (l == null || !isFinite(l)) return -9999;
+      const i = Math.floor(l), f = l - i;
+      const a = ts.logicalToCoordinate(i);
+      if (a == null) return -9999;
+      if (!f) return a;
+      const b = ts.logicalToCoordinate(i + 1);
+      return b == null ? a : a + (b - a) * f;
+    };
     return {
       w: ts.width(), h: this.paneH(),
-      x: t => ts.logicalToCoordinate(this.tToL(t)) ?? -9999,
+      x: xOf,
       y: p => this.series.priceToCoordinate(p) ?? -9999,
       fmt: p => fmtPrice(p, this.view.prec),
     };

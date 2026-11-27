@@ -8,7 +8,13 @@ export function sheet(inner, cls = "") {
   const dlg = h(`<dialog class="sheet ${cls}">${inner}</dialog>`);
   document.body.appendChild(dlg);
   dlg.addEventListener("close", () => setTimeout(() => dlg.remove(), 50));
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); // tocar fuera cierra
+  // Tocar FUERA de la ventana la cierra. Ojo: un clic en el margen interior, o seleccionar texto de una
+  // casilla arrastrando el ratón, también llega como clic "en el diálogo"; por eso se mira que el toque
+  // empiece y acabe fuera del recuadro de la ventana.
+  const outside = e => { const r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  let downOutside = false;
+  dlg.addEventListener("pointerdown", e => { downOutside = e.target === dlg && outside(e); });
+  dlg.addEventListener("click", e => { if (e.target === dlg && downOutside && outside(e)) dlg.close(); downOutside = false; });
   dlg.showModal();
   return dlg;
 }

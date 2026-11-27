@@ -1,7 +1,7 @@
 // Service worker: guarda la app en el móvil para que abra sin conexión.
 // Con conexión siempre intenta la versión más nueva (así ves los cambios al publicar);
 // sin conexión usa la copia guardada. Los precios y GitHub no pasan por aquí.
-const VERSION = "radar-v3";
+const VERSION = "radar-v8";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png",
@@ -11,7 +11,7 @@ const SHELL = [
   "js/core/checkinForm.js", "js/core/checkins.js", "js/core/lists.js", "js/core/news.js", "js/core/settings.js", "js/core/store.js", "js/core/symbols.js", "js/core/util.js",
   "js/data/candles.js", "js/data/timeframes.js",
   "js/data/exchanges/binance.js", "js/data/exchanges/coinbase.js", "js/data/exchanges/coingecko.js", "js/data/exchanges/gate.js", "js/data/exchanges/geckoterminal.js", "js/data/exchanges/index.js",
-  "js/draw/drawings.js", "js/draw/editor.js", "js/draw/layer.js", "js/draw/model.js", "js/draw/position.js", "js/draw/render.js", "js/draw/state.js",
+  "js/draw/drawings.js", "js/draw/editor.js", "js/draw/qfocr.js", "js/draw/layer.js", "js/draw/model.js", "js/draw/position.js", "js/draw/render.js", "js/draw/state.js",
   "js/sync/backup.js", "js/sync/github.js", "js/sync/merge.js", "js/sync/sync.js",
   "js/views/ajustes.js", "js/views/checkin.js", "js/views/dibujos.js", "js/views/listas.js", "js/views/noticias.js", "js/views/perf.js", "js/views/pickers.js", "js/views/trading.js",
   "data-repo/scripts/news.mjs", "data-repo/workflows/news.yml",

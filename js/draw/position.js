@@ -45,26 +45,40 @@ export function positionStats(d, account, btcPrice) {
   const accountUsd = acc.ccy === "BTC" ? (bp ? acc.btc * bp : null) : acc.usd;
   const plannedRisk = acc.riskMode === "pct" ? (accountUsd != null ? (accountUsd * acc.riskPct) / 100 : null) : acc.riskUsd;
   const step = +acc.qtyStep || 0;
-  const qtyExact = plannedRisk != null && riskUnit > 0 ? plannedRisk / riskUnit : null;
+  // Como Quantfury: al cerrar se paga medio spread (BUY − SELL) en contra. Comprobado con dos órdenes reales:
+  // XLM (spread 0.0001) y BTC (spread 0.01): pérdida = cantidad·(|stop−entrada| + spread/2),
+  // beneficio de cada TP = cantidad de ese TP·(|tp−entrada| − spread/2). Cantidad = $ tamaño / entrada.
+  const half = (+d.trade?.spread || 0) / 2;
+  // cantidad para que la pérdida (con el medio spread) sea justo el riesgo planeado
+  const qtyExact = plannedRisk != null && riskUnit > 0 ? plannedRisk / (riskUnit + half) : null;
   const qtyDown = qtyExact != null ? roundStep(qtyExact, step, "floor") : null;
   const qtyUp = qtyExact != null ? roundStep(qtyExact, step, "ceil") : null;
-  const manual = +d.trade?.qty || 0;
+  // tamaño real: en $ como en Quantfury (notional) o en unidades; si no, el calculado por riesgo
+  const notional = +d.trade?.notional || 0;
+  const manual = notional ? notional / entry : (+d.trade?.qty || 0);
   const qty = manual || (qtyExact != null ? roundStep(qtyExact, step, "round") : null);
+  // tamaño sugerido en $ para arriesgar lo planeado (lo que pondrías en Quantfury)
+  const suggestedUsd = qtyExact != null ? qtyExact * entry : null;
 
-  // reparto: tp1Share % se cierra en TP1 y el resto en TP2
-  const share = target2 != null ? Math.min(100, Math.max(0, acc.tp1Share ?? 50)) / 100 : 1;
+  // reparto: $ que cierras en TP1 (como en Quantfury) o % de la posición
+  const tp1Usd = +d.trade?.tp1Usd || 0;
+  const posUsdForShare = qty != null ? qty * entry : null;
+  const shareRaw = tp1Usd && posUsdForShare ? (tp1Usd / posUsdForShare) * 100 : acc.tp1Share ?? 50;
+  const share = target2 != null ? Math.min(100, Math.max(0, shareRaw)) / 100 : 1;
   const gainUnit = share * dir * (target - entry) + (target2 != null ? (1 - share) * dir * (target2 - entry) : 0);
-  const riskUsd = qty != null ? qty * riskUnit : null;
-  const rewardUsd = qty != null ? qty * gainUnit : null;
-  const reward1Usd = qty != null ? qty * share * Math.abs(target - entry) : null;
-  const reward2Usd = qty != null && target2 != null ? qty * (1 - share) * Math.abs(target2 - entry) : null;
   const positionUsd = qty != null ? qty * entry : null;
+  const riskUsd = qty != null ? qty * (riskUnit + half) : null;
+  const reward1Usd = qty != null ? qty * share * (Math.abs(target - entry) - half) : null;
+  const reward2Usd = qty != null && target2 != null ? qty * (1 - share) * (Math.abs(target2 - entry) - half) : null;
+  const rewardUsd = qty != null ? reward1Usd + (reward2Usd || 0) : null;
   return {
     long, entry, target, target2, stop, valid, rr, rr2, rrAvg: riskUnit > 0 ? gainUnit / riskUnit : 0,
     targetPct, target2Pct, stopPct, share,
     accountUsd, accountBtc: acc.ccy === "BTC" ? acc.btc : toBtc(accountUsd),
-    plannedRisk, qtyExact, qtyDown, qtyUp, step, manual: !!manual,
-    riskDown: qtyDown != null ? qtyDown * riskUnit : null, riskUp: qtyUp != null ? qtyUp * riskUnit : null,
+    plannedRisk, qtyExact, qtyDown, qtyUp, step, manual: !!manual, notional: notional || null, suggestedUsd,
+    tp1Usd: target2 != null && qty != null ? share * qty * entry : null, tp2Usd: target2 != null && qty != null ? (1 - share) * qty * entry : null,
+    riskDown: qtyDown != null ? qtyDown * (riskUnit + half) : null, riskUp: qtyUp != null ? qtyUp * (riskUnit + half) : null,
+    spread: half * 2, spreadUsd: qty != null ? qty * half : null,
     riskUsd, rewardUsd, reward1Usd, reward2Usd, riskBtc: toBtc(riskUsd), rewardBtc: toBtc(rewardUsd),
     riskPctAccount: riskUsd != null && accountUsd ? (riskUsd / accountUsd) * 100 : null,
     qty, positionUsd, positionBtc: toBtc(positionUsd),

@@ -38,7 +38,7 @@ export async function mountTrading(el) {
   document.addEventListener("keydown", keyHandler);
   bindDrawKeys();
   render();
-  return () => { disposeViews(); document.removeEventListener("keydown", keyHandler); };
+  return () => { disposeViews(); document.removeEventListener("keydown", keyHandler); document.getElementById("hdrslot").innerHTML = ""; };
 }
 
 /** Layouts que llegan de la sincronización. */
@@ -121,6 +121,7 @@ function toolbar() {
     <div class="modectl"></div>
     <span class="sp"></span>
     <div class="mas"></div>
+    <div class="tfslot"></div>
     <button class="ghost" data-layouts>Layouts</button>
   </div>`);
   bar.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => { ui.mode = b.dataset.mode; saveUi(); render(); }));
@@ -151,8 +152,17 @@ function toolbar() {
     ctl.querySelectorAll("[data-c]").forEach(b => (b.onclick = () => { ui.list.cols = +b.dataset.c; saveUi(); render(); }));
   }
   if (ui.mode === "grid") {
-    ctl.innerHTML = `<div class="seg">${GRID_SIZES.map(n => `<button data-n="${n}" aria-pressed="${ui.grid.n === n}">${n}</button>`).join("")}</div>`;
+    ctl.innerHTML = `<div class="seg">${GRID_SIZES.map(n => `<button data-n="${n}" aria-pressed="${ui.grid.n === n}">${n}</button>`).join("")}</div>
+      <button class="ghost" data-alltf title="Poner todos los gráficos en la misma temporalidad">Todos a… ▾</button>`;
     ctl.querySelectorAll("[data-n]").forEach(b => (b.onclick = () => { setGridN(+b.dataset.n); render(); }));
+    ctl.querySelector("[data-alltf]").onclick = async () => {
+      const cur = ui.grid.cells.slice(0, ui.grid.n).map(c => c.tf);
+      const tf = await pickTf(cur.every(t => t === cur[0]) ? cur[0] : null);
+      if (!tf) return;
+      ui.grid.cells.forEach(c => (c.tf = tf));
+      saveUi(); render();
+      toast(`Todos los gráficos en ${tfLabel(tf)}`);
+    };
   }
   if (ui.mode === "mtf") {
     ctl.innerHTML = `<button class="step" data-prev aria-label="Par anterior">‹</button>
@@ -245,7 +255,11 @@ function onKey(e) {
 function render() {
   disposeViews();
   root.innerHTML = "";
-  root.appendChild(toolbar());
+  // en el ordenador la barra de modos va en la cabecera de arriba (una fila menos); en el móvil, aquí
+  const tb = toolbar();
+  const slot = document.getElementById("hdrslot");
+  slot.innerHTML = "";
+  if (!isNarrow()) slot.appendChild(tb); else root.appendChild(tb);
   const work = h(`<div class="work"><div class="stagewrap"></div></div>`);
   const dbar = drawBar(), sbar = selectionBar();
   work.prepend(dbar);
@@ -289,13 +303,19 @@ function renderSingle(stage) {
     onTf: async (c, tfq) => {
       const t = tfq || (await pickTf(ui.single.tf)); if (!t || t === ui.single.tf) return;
       ui.single.tf = t; saveUi();
-      c.el.querySelectorAll("[data-tfq]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tfq === t));
+      root.querySelectorAll("[data-tfq]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tfq === t));
       c.view.setSymbol(ui.single.sym, t);
     },
   });
   card.el.querySelector("[data-prev]").onclick = () => step(-1);
   card.el.querySelector("[data-next]").onclick = () => step(1);
+  // para ganar filas: temporalidades y medias van en la misma cabecera, a la derecha del par
+  const strip = card.el.querySelector(".tfstrip");
+  const ch = card.el.querySelector(".ch");
+  ch.querySelector(".sp").replaceWith(strip);
+  ch.appendChild(document.querySelector(".tbar .mas"));
   stage.appendChild(card.el);
+  requestAnimationFrame(() => strip.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center" }));
 }
 
 function renderGrid(stage) {

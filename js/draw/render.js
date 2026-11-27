@@ -177,7 +177,7 @@ function drawPosition(ctx, d, G, st, selected) {
     } else label(ctx, tp1Txt, cx, yt + out * 11, green);
     label(ctx, `SL ${G.fmt(st.stop)} (${fmtPct(st.stopPct)}) · ${fmtUsd(st.riskUsd != null ? -st.riskUsd : null)}`, cx, ys - out * 11, red);
     if (selected || !st.valid) {
-      const txt = `${st.long ? "Larga" : "Corta"} · cant. ${st.qty != null ? +st.qty.toPrecision(4) : "—"}` + (st.valid ? "" : " · revisa niveles");
+      const txt = `${st.long ? "Larga" : "Corta"} · ${fmtUsd(st.positionUsd)} (${st.qty != null ? +st.qty.toPrecision(4) : "—"} u.)` + (st.valid ? "" : " · revisa niveles");
       label(ctx, txt, cx, ye - out * 11, st.valid ? "#131722" : "#B71C1C");
     }
     const res = d.trade?.result;

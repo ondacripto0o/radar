@@ -96,6 +96,17 @@ main.fill{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px
 .tfstrip button{flex:none;border:0;background:transparent;color:var(--mute);font:600 12.5px var(--mono);padding:5px 9px;border-radius:6px}
 .tfstrip button[aria-pressed="true"]{background:var(--line);color:var(--fg)}
 .card-chart{flex:1;min-height:0;position:relative}
+/* barra de modos dentro de la cabecera de arriba (ordenador) */
+.top{flex-wrap:wrap}
+.hdrslot{flex:1;min-width:0;display:flex}
+.hdrslot:empty{display:none}
+.hdrslot .tbar{flex:1;margin:0;min-width:0}
+.hdrslot ~ .status{margin-left:0}
+.tfslot{display:none}
+/* modo 1 gráfico: temporalidades y medias en la cabecera del gráfico, a la derecha del par */
+.ch .tfstrip{flex:1;min-width:0;border:0;padding:0 4px}
+.ch .mas{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:40%}
+.ch .mas::-webkit-scrollbar{display:none}
 
 /* ---- gráfico ---- */
 .cv,.cv-chart{position:absolute;inset:0}
@@ -185,6 +196,15 @@ main.fill .work{flex:1}
 .notefield .inp{color:var(--fg)}
 .qtyhelp{color:var(--fg)!important;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:12px!important}
 .form2 small{color:var(--mute);font-size:10.5px}
+.form2.qf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair2 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.qfpaste{border:2px dashed color-mix(in srgb,var(--accent) 60%,var(--line));border-radius:10px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.qfpaste:focus{outline:2px solid var(--accent)}
+.qfpaste .lnk{padding:0;color:var(--accent);text-decoration:underline}
+.qfstatus:empty{display:none}
+.qfstatus.warnt{color:#E0B341}
+.qfhint{color:var(--fg)!important;background:color-mix(in srgb,var(--accent) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:8px;padding:8px 10px}
 
 /* ---- hojas: extras ---- */
 .switch{display:flex;align-items:center;gap:10px;padding:8px 2px;cursor:pointer}
@@ -344,6 +364,10 @@ table.perf{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums
   /* iOS hace zoom al escribir si la letra es menor de 16px */
   .inp,textarea.inp,select,.marow input[type=number]{font-size:16px}
   .mas button{padding:3px 8px;font-size:11px}
+  /* en el móvil no caben en una línea: el par arriba y debajo temporalidades + medias */
+  .mode-single .ch{flex-wrap:wrap}
+  .mode-single .ch .tfstrip{order:5;flex-basis:100%}
+  .mode-single .ch .mas{order:6;max-width:none;flex-basis:100%}
   /* cabecera de cada gráfico: que nada se monte encima */
   .symbtn{flex:none}
   .ch .px{min-width:0;overflow:hidden;text-overflow:ellipsis}
