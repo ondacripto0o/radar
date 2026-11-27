@@ -34,6 +34,33 @@ Price Sold Vo NU
   assert.deepEqual(r.targets.map(t => t.usd), [1114, 136]);
 });
 
+test("el símbolo ♦ leído como 7 no estropea el tamaño ni los importes", () => {
+  const raw = `SHORT
+7 1,250 (7 9,834.77576711)
+0.1271
+Price Sold
+71,250 at 0.1321 x 71,114 at 0.1200 x
+7136 at 0.1170`;
+  const r = parseQuantfury(raw);
+  assert.equal(r.notional, 1250);
+  assert.equal(r.stop, 0.1321);
+  assert.deepEqual(r.targets, [{ usd: 1114, price: 0.12 }, { usd: 136, price: 0.117 }]);
+});
+
+test("captura real (botones verdes): ♦ leído como 9 en el tamaño y '3t' en vez de 'at'", () => {
+  const raw = `SHORT 7 = 0.1700
+91,250 (©9,834.77576711) =
+0.1271
+Price Sold Vo xl AN
+©1,2503t0.1321 XX $91,114 3t0.1200 X AhAaH
+@136at01170 x a`;
+  const r = parseQuantfury(raw);
+  assert.equal(r.notional, 1250);
+  assert.equal(r.entry, 0.1271);
+  assert.equal(r.stop, 0.1321);
+  assert.deepEqual(r.targets, [{ usd: 1114, price: 0.12 }, { usd: 136, price: 0.117 }]);
+});
+
 test("reparaciones sueltas", () => {
   assert.equal(fixPrice("6470000", 61147.12), 64700);
   assert.equal(fixPrice("01200", 0.1271), 0.12);

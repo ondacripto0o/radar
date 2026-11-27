@@ -310,16 +310,16 @@ export function positionSheet(sym, id) {
       </div>
       <p class="small qfhint">O cópialo a mano: <b>Price ${d.type === "long" ? "Bought" : "Sold"}</b>, el <b>tamaño en $</b>, el <b>Stop</b>, cada <b>Target</b> con su importe y los precios de los botones <b>SELL</b> y <b>BUY</b>.</p>
       <div class="form2 qf">
-        <label>Entrada real <small>(Price ${d.type === "long" ? "Bought" : "Sold"})</small><input class="inp" type="number" step="any" data-p="0" value="${d.points[0].p}"></label>
+        <label>Entrada real <small>(Price ${d.type === "long" ? "Bought" : "Sold"})</small><input class="inp" type="number" step="any" data-p="0" value="${+d.points[0].p.toPrecision(8)}"></label>
         <label>Tamaño en $ <small>(p. ej. 1,250)</small><input class="inp" type="number" step="any" min="0" data-notional value="${d.trade?.notional || ""}" placeholder="vacío = el sugerido"></label>
-        <label>Stop (SL)<input class="inp" type="number" step="any" data-p="2" value="${d.points[2].p}"></label>
+        <label>Stop (SL)<input class="inp" type="number" step="any" data-p="2" value="${+d.points[2].p.toPrecision(8)}"></label>
         <div class="pair2">
           <label>SELL <small>(botón naranja)</small><input class="inp" type="number" step="any" min="0" data-sell value="${d.trade?.sellPx || ""}"></label>
           <label>BUY<input class="inp" type="number" step="any" min="0" data-buy value="${d.trade?.buyPx || ""}"></label>
         </div>
-        <label>TP1 precio<input class="inp" type="number" step="any" data-p="1" value="${d.points[1].p}"></label>
+        <label>TP1 precio<input class="inp" type="number" step="any" data-p="1" value="${+d.points[1].p.toPrecision(8)}"></label>
         <label>$ en TP1 <small>(p. ej. 1,114)</small><input class="inp" type="number" step="any" min="0" data-tp1usd value="${d.trade?.tp1Usd || ""}" placeholder="vacío = usa el %"></label>
-        <label>TP2 precio <small>(vacío = sin TP2)</small><input class="inp" type="number" step="any" data-tp2 value="${hasTp2 ? d.points[3].p : ""}"></label>
+        <label>TP2 precio <small>(vacío = sin TP2)</small><input class="inp" type="number" step="any" data-tp2 value="${hasTp2 ? +d.points[3].p.toPrecision(8) : ""}"></label>
         <label>% que cierras en TP1 <small>(si no pones $)</small><input class="inp" type="number" min="0" max="100" step="5" data-k="tp1Share" value="${acc.tp1Share ?? 50}"></label>
       </div>
       <div class="symgroup">Cuenta</div>
@@ -402,8 +402,10 @@ export function positionSheet(sym, id) {
         summary();
         let warn = r.side && r.side !== d.type ? ` ⚠️ La captura es una ${r.side === "short" ? "CORTA" : "LARGA"} y esta posición es ${d.type === "short" ? "corta" : "larga"}.` : "";
         if (r.buyDoubt) warn += " ⚠️ No he leído bien el BUY: escríbelo a mano.";
-        status.className = "qfstatus small " + (got.length >= 4 && !warn ? "up" : "warnt");
-        status.textContent = got.length ? `Leído: ${got.join(" · ")}. Revísalo y pulsa Guardar.${warn}` : "No he podido leer los datos. Prueba con una captura más grande o rellénalo a mano.";
+        const missing = [r.entry == null && "entrada", r.notional == null && "tamaño", r.stop == null && "stop", !r.targets.length && "objetivos", r.sell == null && "SELL", r.buy == null && "BUY"].filter(Boolean);
+        if (missing.length) warn += ` ⚠️ No he podido leer: ${missing.join(", ")}. Escríbelo a mano.`;
+        status.className = "qfstatus small " + (!missing.length && !warn ? "up" : "warnt");
+        status.textContent = got.length ? `Leído: ${got.join(" · ")}. Revísalo y pulsa Guardar.${warn}` : "No he podido leer los datos. Prueba con una captura más grande (solo el panel de la orden) o rellénalo a mano.";
       } catch (e) {
         status.className = "qfstatus small down"; status.textContent = e.message;
       }

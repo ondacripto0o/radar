@@ -63,11 +63,25 @@ export function fixPrice(raw, ref) {
   return best;
 }
 
+/** Posibles valores de un importe mal leído: tal cual, sin un 7/9 delante (♦), sin un 2/3 detrás ("2at"). */
+export function amountVariants(raw) {
+  const s = String(raw).replace(/[^\d.,]/g, "");
+  const out = new Set([toNum(s)]);
+  const lead = /^[79]\d/.test(s), trail = /[23]$/.test(s);
+  if (lead) out.add(toNum(s.slice(1)));
+  if (trail) out.add(toNum(s.slice(0, -1)));
+  if (lead && trail) out.add(toNum(s.slice(1, -1)));
+  return [...out].filter(v => v != null && v >= 5);
+}
+
 /** Importe leído → no puede superar el tamaño total (repara "1,2502" de "1,250 2at"). */
 export function fixAmount(raw, notional) {
   let s = String(raw).replace(/[^\d.,]/g, "");
   let v = toNum(s);
-  if (notional) while (v != null && v > notional * 1.02 && s.length > 1) { s = s.slice(0, -1); v = toNum(s); }
+  // el símbolo ♦ leído como "7" delante: "71,114" → "1,114"
+  if (notional >= 10 && v > notional * 1.02 && /^[79]/.test(s)) { const w = toNum(s.slice(1)); if (w != null && w <= notional * 1.02) return w; }
+  // solo se quita UNA cifra final 2/3 (viene de "2at"/"3t"), nunca se recorta más
+  if (notional >= 10 && v > notional * 1.02 && /[23]$/.test(s)) { const w = toNum(s.slice(0, -1)); if (w <= notional * 1.02) v = w; }
   return v;
 }
 
@@ -77,16 +91,15 @@ export function parseQuantfury(text) {
   const lines = t.split(/\n+/).map(l => l.trim()).filter(Boolean);
   const out = { side: null, notional: null, entry: null, sell: null, buy: null, stop: null, targets: [] };
 
-  const sideM = t.match(new RegExp(`\\b(SHORT|LONG)\\b[^\\d\\n]{0,4}${NUM}`, "i"));
-  if (sideM) { out.side = sideM[1].toLowerCase(); out.notional = toNum(sideM[2]); }
-  else {
-    // "SHORT" en una línea y "1,250 (9,834.77…)" en la siguiente
-    const si = lines.findIndex(l => /\b(SHORT|LONG)\b/i.test(l));
-    if (si >= 0) {
-      out.side = /\bSHORT\b/i.test(lines[si]) ? "short" : "long";
-      const m = (lines[si + 1] || "").match(/^[^\d]{0,3}(\d[\d,]*(?:\.\d+)?)/);
-      if (m) out.notional = toNum(m[1]);
-    }
+  // lado y tamaño: "SHORT $1,250 (₿0.0204…)" o "SHORT" y en la línea siguiente "♦1,250 (9,834.77…)".
+  // El símbolo ♦ de USDT a veces se lee como "7" o "@": se ignoran cifras sueltas y lo que va entre paréntesis (cantidad).
+  const si = lines.findIndex(l => /\b(SHORT|LONG)\b/i.test(l));
+  if (si >= 0) {
+    out.side = /\bSHORT\b/i.test(lines[si]) ? "short" : "long";
+    const zone = (lines[si].split(/\b(?:SHORT|LONG)\b/i)[1] || "") + "\n" + (lines[si + 1] || "");
+    const beforeParen = zone.split("(")[0];
+    const raw = [...beforeParen.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(m => m[0]).find(s => (toNum(s) ?? 0) >= 10);
+    if (raw) { out._notionalRaw = raw; out.notional = toNum(raw); }
   }
 
   const sell = t.match(new RegExp(`\\bSELL\\b[^\\d\\n]{0,4}${NUM}`, "i"));
@@ -104,13 +117,39 @@ export function parseQuantfury(text) {
 
   // órdenes: "$1,250 at 64,700.00", "1,114 at 0.1200"… El lector a veces se come el punto decimal
   // (por el subrayado de puntitos) o lee "at" como "2at"/"3t"/"a0": se reparan con el precio de entrada y el tamaño.
-  const orders = [];
+  const raws = [];
   const ORD = /(\d[\d,.]*)\s*(?:a\s*[t1l]|[23]a?t|a(?=0)|3(?=0\.))\s*(\d[\d,.]*)/gi;
   for (const m of t.matchAll(ORD)) {
     const price = fixPrice(m[2], ref);
-    const usd = fixAmount(m[1], out.notional);
-    if (usd && price) orders.push({ usd, price });
+    const vs = amountVariants(m[1]);
+    if (price && vs.length) raws.push({ vs, price });
   }
+  // En Quantfury el stop cubre todo el tamaño y los targets lo suman (1,114 + 136 = 1,250).
+  // El ♦ se lee a veces como 7/9 delante y "at" como "2at"/"3t" detrás: se prueban las variantes de cada
+  // número y se elige el tamaño con el que más cosas cuadran.
+  const isStop = o => out.side && ref != null && (out.side === "short" ? o.price > ref : o.price < ref);
+  const stopsR = raws.filter(isStop), tgtsR = raws.filter(o => !isStop(o));
+  const near = (a, b) => Math.abs(a - b) / b < 0.02;
+  const cands = new Set([...(out._notionalRaw ? amountVariants(out._notionalRaw) : []), ...raws.flatMap(o => o.vs)]);
+  let best = { n: out.notional, score: -1, pickT: null };
+  for (const n of cands) {
+    let score = out._notionalRaw && amountVariants(out._notionalRaw).includes(n) ? 1 : 0;
+    if (stopsR.some(o => o.vs.some(v => near(v, n)))) score += 2;
+    // targets: combinación de variantes (≤ n) que sume n
+    let pickT = tgtsR.map(o => o.vs.filter(v => v <= n * 1.02).sort((a, b) => b - a)[0] ?? o.vs[0]);
+    if (tgtsR.length && tgtsR.length <= 3) {
+      const combos = tgtsR.reduce((acc, o) => acc.flatMap(c => o.vs.map(v => [...c, v])), [[]]);
+      const hit = combos.find(c => near(c.reduce((s, v) => s + v, 0), n));
+      if (hit) { pickT = hit; score += 2; }
+    }
+    if (score > best.score || (score === best.score && n < best.n)) best = { n, score, pickT };
+  }
+  if (best.score >= 0) out.notional = best.n;
+  const orders = [
+    ...stopsR.map(o => ({ usd: o.vs.find(v => near(v, out.notional)) ?? o.vs[0], price: o.price })),
+    ...tgtsR.map((o, i) => ({ usd: best.pickT?.[i] ?? o.vs[0], price: o.price })),
+  ];
+  delete out._notionalRaw;
   if (ref != null && out.side) {
     const isStop = o => (out.side === "short" ? o.price > ref : o.price < ref);
     const stops = orders.filter(isStop);
@@ -130,7 +169,9 @@ async function buttonCrops(blob) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d"); ctx.drawImage(bmp, 0, 0);
   const px = ctx.getImageData(0, 0, W, H).data;
-  const orange = i => px[i] > 200 && px[i + 1] > 90 && px[i + 1] < 175 && px[i + 2] < 110;
+  // los botones son naranjas cuando el precio baja y verde turquesa cuando sube
+  const orange = i => (px[i] > 200 && px[i + 1] > 90 && px[i + 1] < 175 && px[i + 2] < 110)
+    || (px[i] < 150 && px[i + 1] > 170 && px[i + 2] > 150 && px[i + 1] - px[i] > 60);
   // rejilla gruesa: celdas mayoritariamente naranjas
   const gw = Math.ceil(W / cell), gh = Math.ceil(H / cell), grid = new Uint8Array(gw * gh);
   for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
@@ -190,6 +231,11 @@ export async function readQuantfury(blob, onProgress) {
     Object.assign(best, { stop: re.stop, targets: re.targets });
   }
   out.stop = best.stop ?? parses.map(p => p.stop).find(v => v != null) ?? null;
+  // tamaño: el de la lectura que mejor cuadra con las órdenes
+  const sizes = parses.map(p => p.notional).filter(v => v != null);
+  const maxOrder = Math.max(0, ...parses.flatMap(p => p.targets.map(t => t.usd)), ...parses.map(p => p.notional || 0).filter(v => sizes.length > 1 && v));
+  if (best.notional != null) out.notional = best.notional;
+  else if (sizes.length) out.notional = sizes.sort((a, b) => Math.abs(a - maxOrder) - Math.abs(b - maxOrder))[0];
   // objetivos: se juntan los de todas las lecturas (una puede haberse saltado alguno)
   const all = [];
   for (const p of [best, ...parses]) for (const tg of p.targets)
