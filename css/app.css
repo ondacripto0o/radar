@@ -111,6 +111,7 @@ main.fill{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px
 /* ---- gráfico ---- */
 .cv,.cv-chart{position:absolute;inset:0}
 .cv-legend{position:absolute;left:8px;top:6px;z-index:3;pointer-events:none;font:500 11.5px/1.5 var(--ui);font-variant-numeric:tabular-nums;max-width:calc(100% - 80px)}
+.cv-cd{position:absolute;right:0;z-index:2;pointer-events:none;text-align:center;font:500 10.5px/16px var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .cv-legend b{font-weight:500;margin:0 6px 0 2px}
 .cv-legend .lg-title{font-weight:600;font-size:12.5px}
 .cv-legend .up{color:#0B7A55} .cv-legend .down{color:#C62828}

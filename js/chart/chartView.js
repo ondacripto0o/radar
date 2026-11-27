@@ -1,7 +1,7 @@
 // Un gráfico de velas con medias móviles, leyenda tipo TradingView y cruz sincronizable.
 import { createChart, CandlestickSeries, LineSeries, CrosshairMode } from "../../vendor/lightweight-charts.mjs";
 import { getCandles, refreshCandles, pollSeconds, isStale } from "../data/candles.js";
-import { isIntraday, tfLabel } from "../data/timeframes.js";
+import { isIntraday, tfLabel, bucketStart, nextBucket } from "../data/timeframes.js";
 import { maSeries } from "./indicators.js";
 import { settings, onSettings } from "../core/settings.js";
 import { shortName, exName } from "../core/symbols.js";
@@ -20,6 +20,22 @@ setInterval(() => {
     if (now >= v.nextPoll) v.refresh();
   }
 }, 3000);
+// cuenta atrás hasta el cierre de la vela: se repinta cada segundo
+setInterval(() => {
+  if (document.visibilityState !== "visible") return;
+  for (const v of live) v.renderCountdown();
+}, 1000);
+
+/** "45s", "12:05", "03:12:05", "2d 05h" */
+export function fmtCountdown(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const d = Math.floor(sec / 86400), hh = Math.floor(sec % 86400 / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
+  const p = n => String(n).padStart(2, "0");
+  if (d) return `${d}d ${p(hh)}h`;
+  if (hh) return `${p(hh)}:${p(mm)}:${p(ss)}`;
+  return `${p(mm)}:${p(ss)}`;
+}
+
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") for (const v of live) v.refresh();
 });
@@ -32,12 +48,13 @@ export class ChartView {
     this.showLegend = legend;
     this.data = [];       // velas UTC
     this.listeners = { info: new Set(), crosshair: new Set(), loaded: new Set() };
-    this.root = h(`<div class="cv"><div class="cv-chart"></div><div class="cv-legend"></div><div class="cv-msg">cargando…</div></div>`);
+    this.root = h(`<div class="cv"><div class="cv-chart"></div><div class="cv-legend"></div><div class="cv-msg">cargando…</div><div class="cv-cd" hidden></div></div>`);
     this.root._view = this;
     host.appendChild(this.root);
     this.host = this.root.querySelector(".cv-chart");
     this.legendEl = this.root.querySelector(".cv-legend");
     this.msgEl = this.root.querySelector(".cv-msg");
+    this.cdEl = this.root.querySelector(".cv-cd");
     this.nextPoll = Infinity;
     this.ma = {};
     this.loadSeq = 0;
@@ -81,6 +98,7 @@ export class ChartView {
     this.chart = createChart(this.host, this.chartOptions());
     this.series = this.chart.addSeries(CandlestickSeries, this.candleOptions());
     this.chart.subscribeCrosshairMove(p => this.onMove(p));
+    this.chart.timeScale().subscribeVisibleLogicalRangeChange(() => this.renderCountdown());
     this.layer = new DrawingLayer(this);
   }
 
@@ -149,6 +167,7 @@ export class ChartView {
     else this.chart.timeScale().setVisibleLogicalRange({ from: n - 120, to: n + 8 });
     this.emitInfo();
     this.renderLegend();
+    this.renderCountdown();
     this.layer.reload();
     this.nextPoll = Date.now() + pollSeconds(this.sym) * 1000;
     live.add(this);
@@ -181,6 +200,7 @@ export class ChartView {
         }
       }
       this.emitInfo();
+      this.renderCountdown();
       if (!this.hovering) this.renderLegend();
     } catch { /* se reintenta en el siguiente ciclo */ }
     finally { this.refreshing = false; }
@@ -235,6 +255,21 @@ export class ChartView {
     }
     this.legendEl.style.color = t.text;
     this.legendEl.innerHTML = html;
+  }
+
+  /** Tiempo que falta para que cierre la vela actual, justo debajo de la etiqueta del precio (como TradingView). */
+  renderCountdown() {
+    const el = this.cdEl, last = this.data[this.data.length - 1];
+    if (!el || !this.chart || !last) { if (el) el.hidden = true; return; }
+    const now = Date.now() / 1000;
+    const end = nextBucket(this.tf, bucketStart(this.tf, now));
+    const y = this.series.priceToCoordinate(last.close);
+    const w = this.chart.priceScale("right").width();
+    const hgt = this.host.clientHeight - this.chart.timeScale().height();
+    if (y == null || !w || y < 8 || y > hgt - 26) { el.hidden = true; return; }
+    el.textContent = fmtCountdown(end - now);
+    el.style.cssText = `top:${Math.round(y + 9)}px;width:${w}px;background:#131722;color:#fff`;
+    el.hidden = false;
   }
 
   // ---- cruz ----
