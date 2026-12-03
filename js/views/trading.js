@@ -224,6 +224,11 @@ function renderMas(box) {
     };
     box.appendChild(b);
   }
+  // indicador «Libro»: órdenes esperando en Binance, Coinbase, OKX y Bybit
+  const on = !!settings().book?.visible;
+  const lb = h(`<button aria-pressed="${on}" title="${on ? "Ocultar" : "Mostrar"} el libro de órdenes (dinero esperando, sumando varios exchanges)"><span class="sw" style="background:linear-gradient(90deg,#26A69A 50%,#FF7043 50%)"></span>Libro</button>`);
+  lb.onclick = async () => { await saveSettings({ book: { ...(settings().book || {}), visible: !on } }); renderMas(box); };
+  box.appendChild(lb);
 }
 
 function setGridN(n) {

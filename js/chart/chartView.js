@@ -1,12 +1,13 @@
 // Un gráfico de velas con medias móviles, leyenda tipo TradingView y cruz sincronizable.
 import { createChart, CandlestickSeries, LineSeries, CrosshairMode } from "../../vendor/lightweight-charts.mjs";
-import { getCandles, refreshCandles, pollSeconds, isStale } from "../data/candles.js";
+import { getCandles, refreshCandles, pollSeconds, isStale, loadOlder, hasOlder } from "../data/candles.js";
 import { isIntraday, tfLabel, bucketStart, nextBucket } from "../data/timeframes.js";
 import { maSeries } from "./indicators.js";
 import { settings, onSettings } from "../core/settings.js";
 import { shortName, exName } from "../core/symbols.js";
 import { esc, fmtPrice, fmtPct, precisionFor, h } from "../core/util.js";
 import { DrawingLayer } from "../draw/layer.js";
+import { BookLayer } from "./book.js";
 
 const tzOff = t => -new Date(t * 1000).getTimezoneOffset() * 60;
 
@@ -58,7 +59,7 @@ export class ChartView {
     this.nextPoll = Infinity;
     this.ma = {};
     this.loadSeq = 0;
-    this.unsub = onSettings(() => { this.applyTheme(); this.applyMAs(); });
+    this.unsub = onSettings(() => { this.applyTheme(); this.applyMAs(); this.applyBook(); });
     this.createChart();
   }
 
@@ -98,9 +99,15 @@ export class ChartView {
     this.chart = createChart(this.host, this.chartOptions());
     this.series = this.chart.addSeries(CandlestickSeries, this.candleOptions());
     this.chart.subscribeCrosshairMove(p => this.onMove(p));
-    this.chart.timeScale().subscribeVisibleLogicalRangeChange(() => this.renderCountdown());
+    this.chart.timeScale().subscribeVisibleLogicalRangeChange(r => {
+      this.renderCountdown();
+      if (r && r.from < 40 && this.data.length) this.more();
+    });
     this.layer = new DrawingLayer(this);
+    this.book = new BookLayer(this);
   }
+
+  applyBook() { this.book?.set(!!settings().book?.visible && this.data.length > 0); }
 
   applyTheme() {
     this.chart.applyOptions(this.chartOptions());
@@ -168,6 +175,7 @@ export class ChartView {
     this.emitInfo();
     this.renderLegend();
     this.renderCountdown();
+    this.applyBook();
     this.layer.reload();
     this.nextPoll = Date.now() + pollSeconds(this.sym) * 1000;
     live.add(this);
@@ -206,12 +214,33 @@ export class ChartView {
     finally { this.refreshing = false; }
   }
 
+  /** Al llegar al borde izquierdo: descarga velas más antiguas sin mover lo que estás viendo. */
+  async more() {
+    if (this.loadingOlder || !hasOlder(this.sym, this.tf)) return;
+    this.loadingOlder = true;
+    const seq = this.loadSeq, old = this.data;
+    try {
+      const data = await loadOlder(this.sym, this.tf);
+      if (seq !== this.loadSeq || !this.chart || !data || data.length <= old.length) return;
+      const added = data.findIndex(b => b.time === old[0].time);
+      if (added <= 0) return;
+      const ts = this.chart.timeScale(), r = ts.getVisibleLogicalRange();
+      this.data = data;
+      this.series.setData(this.chartPoints(data));
+      this.applyMAs();
+      if (r) ts.setVisibleLogicalRange({ from: r.from + added, to: r.to + added });
+      this.layer.update();
+    } catch { /* se reintenta al volver a arrastrar */ }
+    finally { this.loadingOlder = false; }
+  }
+
   async setSymbol(sym, tf = this.tf) {
     const tfChanged = tf !== this.tf;
     this.sym = sym; this.tf = tf;
     if (tfChanged) this.chart.applyOptions({ timeScale: { timeVisible: this.intraday } });
     this.data = [];
     this.layer.cancel();
+    this.book.set(false);
     this.series.setData([]);
     await this.load();
   }
@@ -306,6 +335,7 @@ export class ChartView {
     this.loadSeq++;
     this.unsub?.();
     this.layer?.destroy();
+    this.book?.destroy();
     try { this.chart?.remove(); } catch { /* ya eliminado */ }
     this.chart = null;
     this.root.remove();

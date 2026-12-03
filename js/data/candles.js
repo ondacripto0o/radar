@@ -151,7 +151,7 @@ export async function refreshCandles(sym, tf) {
     if (!rows.length) return c.data;
     let bars = c.base === tf ? rows : aggregate(rows, tf);
     if (c.base !== tf && bars.length > 1 && rows[0].time > bars[0].time) bars = bars.slice(1);
-    const data = c.data.slice();
+    const data = (cache.get(key) || c).data.slice(); // la versión actual (puede haber cargado historia antigua mientras tanto)
     const lastT = data[data.length - 1]?.time ?? -Infinity;
     if (bars[0].time > lastT) { inflight.delete(key); return reload(); } // hueco: la pestaña estuvo dormida
     for (const b of bars) {
@@ -159,10 +159,55 @@ export async function refreshCandles(sym, tf) {
       if (b.time > L.time) data.push(b);
       else for (let i = data.length - 1; i >= 0 && data[i].time >= b.time; i--) if (data[i].time === b.time) { data[i] = b; break; }
     }
-    cache.set(key, { ...c, data, at: Date.now() });
+    cache.set(key, { ...(cache.get(key) || c), data, at: Date.now() });
     return data;
   })().finally(() => inflight.delete(key));
   inflight.set(key, p);
+  return p;
+}
+
+/** ¿Queda historia más antigua por descargar? */
+export const hasOlder = (sym, tf) => { const c = cache.get(sym + "|" + tf); return !!c && !c.done && !stale.has(sym + "|" + tf); };
+
+/**
+ * Descarga ~`bars` velas más antiguas que las que ya hay (al arrastrar el gráfico hacia la izquierda).
+ * Devuelve el array completo nuevo, o el mismo si ya no hay más historia.
+ */
+export async function loadOlder(sym, tf, bars = 500) {
+  const key = sym + "|" + tf;
+  const c = cache.get(key);
+  if (!c || c.done || !c.data.length) return c?.data;
+  if (inflight.has(key + "|old")) return inflight.get(key + "|old");
+  const p = (async () => {
+    const first = c.data[0].time;
+    const need = Math.min(bars * ratioOf(tf, c.base), 3000);
+    const fetchFrom = async s => {
+      const info = parseSym(s), ad = adapterFor(info.ex);
+      if (ad.native[c.base] == null) return [];
+      return fetchSeries(ad, info, c.base, Math.min(need, ad.maxCandles), first - 1);
+    };
+    let rows = await fetchFrom(sym);
+    // símbolo renombrado (TON → GRAM): lo anterior sale del ticker viejo
+    if (rows.length < need && HISTORY_LINKS[sym]) {
+      try {
+        const end = rows.length ? rows[0].time : first;
+        const li = parseSym(HISTORY_LINKS[sym]), lad = adapterFor(li.ex);
+        if (lad.native[c.base] != null) rows = (await fetchSeries(lad, li, c.base, need - rows.length, end - 1)).concat(rows);
+      } catch { /* se queda con lo que haya */ }
+    }
+    const cur = cache.get(key) || c;
+    rows = rows.filter(r => r.time < first);
+    if (!rows.length) { cache.set(key, { ...cur, done: true }); return cur.data; }
+    let older = c.base === tf ? rows : aggregate(rows, tf);
+    // la vela agregada más antigua puede estar a medias: se descarta (salvo que sea el inicio de todo)
+    const full = rows.length >= need;
+    if (c.base !== tf && full && older.length > 1 && rows[0].time > older[0].time) older = older.slice(1);
+    older = older.filter(b => b.time < first);
+    const data = older.concat(cur.data);
+    cache.set(key, { ...cur, data, done: !full });
+    return data;
+  })().finally(() => inflight.delete(key + "|old"));
+  inflight.set(key + "|old", p);
   return p;
 }
 

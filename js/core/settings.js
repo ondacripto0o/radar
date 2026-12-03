@@ -42,6 +42,7 @@ export async function loadSettings() {
     mas: s?.mas?.length ? s.mas : structuredClone(DEFAULT_MAS),
     draw: { magnet: true, hidden: {}, hideAll: false, ...(s?.draw || {}) },
     account: { ...DEFAULT_ACCOUNT, ...(s?.account || {}) },
+    book: { visible: false, ...(s?.book || {}) }, // indicador «Libro» (órdenes esperando)
     ts: s?.ts || {},          // fecha de cambio de cada sección (para fusionar entre dispositivos)
     updatedAt: s?.updatedAt || 0,
   };

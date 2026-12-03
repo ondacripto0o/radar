@@ -51,7 +51,7 @@ export function mergeItems(a, b) {
 export function mergeSettings(a, b) {
   if (!a) return b;
   if (!b) return a;
-  const keys = new Set([...Object.keys(a.ts || {}), ...Object.keys(b.ts || {}), "theme", "mas", "draw", "account"]);
+  const keys = new Set([...Object.keys(a.ts || {}), ...Object.keys(b.ts || {}), "theme", "mas", "draw", "account", "book"]);
   const out = { ...a, ts: { ...(a.ts || {}) } };
   for (const k of keys) {
     const ta = a.ts?.[k] || 0, tb = b.ts?.[k] || 0;
@@ -109,7 +109,7 @@ export function restoreValue(key, cur, snap, now, device) {
   if (key === "layouts" || key === "checkins" || key === "newsread") return { ...(snap || cur), items: restoreMap(cur?.items, snap?.items || {}, now, device) };
   if (key === "settings") {
     const s = snap || cur;
-    return { ...s, ts: Object.fromEntries(["theme", "mas", "draw", "account"].map(k => [k, now])), updatedAt: now };
+    return { ...s, ts: Object.fromEntries(["theme", "mas", "draw", "account", "book"].map(k => [k, now])), updatedAt: now };
   }
   return snap;
 }

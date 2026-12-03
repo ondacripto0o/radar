@@ -1,13 +1,13 @@
 // Service worker: guarda la app en el móvil para que abra sin conexión.
 // Con conexión siempre intenta la versión más nueva (así ves los cambios al publicar);
 // sin conexión usa la copia guardada. Los precios y GitHub no pasan por aquí.
-const VERSION = "radar-v13";
+const VERSION = "radar-v16";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png",
   "vendor/lightweight-charts.mjs",
   "js/main.js",
-  "js/chart/chartView.js", "js/chart/indicators.js",
+  "js/chart/chartView.js", "js/chart/book.js", "js/data/orderbook.js", "js/chart/indicators.js",
   "js/core/checkinForm.js", "js/core/checkins.js", "js/core/lists.js", "js/core/news.js", "js/core/settings.js", "js/core/store.js", "js/core/symbols.js", "js/core/util.js",
   "js/data/candles.js", "js/data/timeframes.js",
   "js/data/exchanges/binance.js", "js/data/exchanges/coinbase.js", "js/data/exchanges/coingecko.js", "js/data/exchanges/gate.js", "js/data/exchanges/geckoterminal.js", "js/data/exchanges/index.js",

@@ -78,10 +78,15 @@ export class DrawingLayer {
     const d = this.view.data, n = d.length;
     if (!n) return null;
     if (t <= d[0].time) return (t - d[0].time) / this.barSec();
-    if (t >= d[n - 1].time) return n - 1 + (t - d[n - 1].time) / this.barSec();
+    // un punto puesto en una temporalidad menor (p. ej. 15m) cae DENTRO de una vela de esta: se pinta
+    // sobre esa vela, como TradingView (si no, en 1D una entrada de las 16:30 sale desplazada a la derecha)
+    if (t >= d[n - 1].time) {
+      const k = (t - d[n - 1].time) / this.barSec();
+      return n - 1 + (k < 1 ? 0 : k);
+    }
     let lo = 0, hi = n - 1;
     while (hi - lo > 1) { const m = (lo + hi) >> 1; if (d[m].time <= t) lo = m; else hi = m; }
-    return lo + (t - d[lo].time) / (d[hi].time - d[lo].time);
+    return d[hi].time <= t ? hi : lo;
   }
 
   lToT(l) {
